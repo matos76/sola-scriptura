@@ -219,6 +219,14 @@ export async function loadConnectionsView({ api, readerState, bookId = null, cha
     graphState.bookId = bookId ? Number(bookId) : null;
     const sel = $('#graph-book-select');
     if (sel) sel.value = graphState.bookId ? String(graphState.bookId) : '';
+    if (graphState.bookId) {
+      const ilSel = $('#il-book-select');
+      const ilCh = $('#il-chapter-input');
+      const ilVs = $('#il-verse-input');
+      if (ilSel) ilSel.value = String(graphState.bookId);
+      if (ilCh && chapter) ilCh.value = String(chapter);
+      if (ilVs) ilVs.value = '1';
+    }
   }
 
   $$('[data-graph-scope]').forEach((b) => b.classList.toggle('active', b.dataset.graphScope === graphState.scope));
@@ -497,7 +505,7 @@ export function getActiveSeries() {
   return seriesState.items.find((s) => s.id === seriesState.activeId) || seriesState.items[0] || null;
 }
 
-export async function refreshSeriesView({ api, getUser, handleApiError, onOpenSermon, onOpenStudy }) {
+export async function refreshSeriesView({ api, getUser, handleApiError, showToast = () => {}, onOpenSermon, onOpenStudy }) {
   const logged = Boolean(getUser());
   $('#series-login-gate').hidden = logged;
   $('#series-workspace').hidden = !logged;
@@ -510,13 +518,13 @@ export async function refreshSeriesView({ api, getUser, handleApiError, onOpenSe
     if (!seriesState.activeId || !seriesState.items.some((s) => s.id === seriesState.activeId)) {
       seriesState.activeId = seriesState.items[0]?.id || null;
     }
-    renderSeriesUI({ api, handleApiError, onOpenSermon, onOpenStudy });
+    renderSeriesUI({ api, getUser, handleApiError, showToast, onOpenSermon, onOpenStudy });
   } catch (err) {
     handleApiError(err, 'Não foi possível carregar suas séries expositivas.');
   }
 }
 
-function renderSeriesUI({ api, handleApiError, onOpenSermon, onOpenStudy }) {
+function renderSeriesUI({ api, getUser = () => true, handleApiError, showToast = () => {}, onOpenSermon, onOpenStudy }) {
   const active = getActiveSeries();
   $('#series-list').innerHTML = seriesState.items.length
     ? seriesState.items
@@ -580,7 +588,8 @@ function renderSeriesUI({ api, handleApiError, onOpenSermon, onOpenStudy }) {
     try {
       await api(`/api/series/${active.id}`, { method: 'DELETE' });
       seriesState.activeId = null;
-      refreshSeriesView({ api, getUser: () => true, handleApiError, onOpenSermon, onOpenStudy });
+      showToast('Série removida.');
+      refreshSeriesView({ api, getUser, handleApiError, showToast, onOpenSermon, onOpenStudy });
     } catch (err) {
       handleApiError(err);
     }

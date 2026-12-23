@@ -10,6 +10,7 @@ import secrets
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote
 
 from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
@@ -233,7 +234,7 @@ def api_register(payload: RegisterPayload, request: Request, response: Response)
     db_path = _db_path_for(request)
     user = register_user(payload.email, payload.password, payload.name, db_path=db_path)
     token = create_session_token(user["id"], user["email"], user["name"], user.get("role", "user"))
-    set_session_cookie(response, token)
+    set_session_cookie(response, token, request=request)
     return {"user": user}
 
 
@@ -242,7 +243,7 @@ def api_login(payload: LoginPayload, request: Request, response: Response) -> di
     db_path = _db_path_for(request)
     user = authenticate_user(payload.email, payload.password, db_path=db_path)
     token = create_session_token(user["id"], user["email"], user["name"], user.get("role", "user"))
-    set_session_cookie(response, token)
+    set_session_cookie(response, token, request=request)
     return {"user": user}
 
 
@@ -1752,12 +1753,12 @@ async def api_curator_upload_rag_document(request: Request) -> dict[str, Any]:
     db_path = _db_path_for(request)
     require_admin(request, db_path=db_path)
 
-    filename = request.headers.get("x-filename", "").strip()
+    filename = unquote(request.headers.get("x-filename", "").strip())
     if not filename:
         raise HTTPException(status_code=400, detail="Cabeçalho X-Filename ausente.")
-    title = request.headers.get("x-doc-title", "").strip()
-    category = request.headers.get("x-doc-category", "Acervo Privado").strip()
-    directive = request.headers.get("x-doc-directive", "").strip()
+    title = unquote(request.headers.get("x-doc-title", "").strip())
+    category = unquote(request.headers.get("x-doc-category", "Acervo Privado").strip())
+    directive = unquote(request.headers.get("x-doc-directive", "").strip())
 
     raw_bytes = await request.body()
     if not raw_bytes:
@@ -1794,7 +1795,7 @@ async def api_curator_upload_module(request: Request) -> dict[str, Any]:
     db_path = _db_path_for(request)
     require_admin(request, db_path=db_path)
 
-    filename = request.headers.get("x-filename", "").strip()
+    filename = unquote(request.headers.get("x-filename", "").strip())
     if not filename:
         raise HTTPException(status_code=400, detail="Cabeçalho X-Filename ausente.")
 

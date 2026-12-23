@@ -1,5 +1,5 @@
 /* Sola Scriptura — Service Worker Offline (App Shell + Capítulos Lidos + Manual) */
-const CACHE_NAME = 'sola-scriptura-v3.1';
+const CACHE_NAME = 'sola-scriptura-v3.2';
 const SHELL_ASSETS = [
   '/',
   '/manifest.webmanifest',

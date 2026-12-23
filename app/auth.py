@@ -108,13 +108,20 @@ def decode_session_token(token: str) -> dict[str, Any] | None:
         return None
 
 
-def set_session_cookie(response: Response, token: str) -> None:
+def set_session_cookie(response: Response, token: str, request: Request | None = None) -> None:
+    is_https = False
+    if request is not None:
+        proto = (request.headers.get("x-forwarded-proto") or request.url.scheme or "").lower()
+        is_https = proto == "https"
+    allow_embed = os.environ.get("SOLA_ALLOW_EMBED", "0").strip() == "1"
+    samesite = "none" if (allow_embed and is_https) else "lax"
     response.set_cookie(
         key=SESSION_COOKIE,
         value=token,
         max_age=SESSION_TTL_SECONDS,
         httponly=True,
-        samesite="lax",
+        secure=is_https,
+        samesite=samesite,
         path="/",
     )
 

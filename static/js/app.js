@@ -237,7 +237,7 @@ function navigateTo(viewName, { pushHash = true, graphBookId = null, graphChapte
   $$('.view').forEach((sec) => sec.classList.toggle('active', sec.id === `view-${target}`));
   $$('[data-nav]').forEach((link) => link.classList.toggle('active', link.dataset.nav === target));
 
-  const moreActive = ['series', 'manual', 'atlas', 'lexico', 'biblioteca', 'citacoes'].includes(target);
+  const moreActive = ['series', 'atlas', 'lexico', 'biblioteca', 'citacoes'].includes(target);
   $('#nav-more-btn')?.classList.toggle('active', moreActive);
   if ($('#nav-more-menu')) $('#nav-more-menu').hidden = true;
   if ($('#mobile-drawer')) $('#mobile-drawer').hidden = true;
@@ -2775,7 +2775,7 @@ function initCuratorEvents() {
       try {
         const res = await api('/api/curator/modules/upload', {
           method: 'POST',
-          headers: { 'X-Filename': file.name },
+          headers: { 'X-Filename': encodeURIComponent(file.name) },
           body: await file.arrayBuffer(),
         });
         if (st) st.textContent = `Importado com sucesso: ${res.imported.title || res.imported.code}`;
@@ -2799,7 +2799,7 @@ function initCuratorEvents() {
       try {
         const res = await api('/api/curator/documents/upload', {
           method: 'POST',
-          headers: { 'X-Filename': file.name },
+          headers: { 'X-Filename': encodeURIComponent(file.name) },
           body: await file.arrayBuffer(),
         });
         if (st) st.textContent = `Indexado com sucesso: ${res.document.title} (${res.document.chunk_count} trechos)`;
