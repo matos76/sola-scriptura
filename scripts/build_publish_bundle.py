@@ -206,8 +206,8 @@ def _build_standalone_google_sites_html() -> Path:
       <button class="btn active" data-tab="biblia">Bíblia Sagrada</button>
       <button class="btn" data-tab="temas">Temas <span class="badge-lock" id="lockBadge">Login</span></button>
       <button class="btn" data-tab="estudos">Estudos &amp; Sermões</button>
+      <button class="btn" data-tab="manual" title="Manual de Pregação Expositiva">Manual</button>
       <button class="btn" data-tab="lexico">Léxico &amp; Atlas</button>
-      <button class="btn subtle" data-tab="manual" title="Complemento de Homilética">Complemento: Manual</button>
     </nav>
     <div class="tabs">
       <button class="btn" data-theme="light">Claro</button>
