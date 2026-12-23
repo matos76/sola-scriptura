@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="sepia">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sola Scriptura — Bíblia, Exegese, Estudos &amp; Homilética</title>
+  <meta name="description" content="Plataforma gratuita de leitura bíblica, pesquisa por assuntos e temas, cadernos exegéticos, sermões expositivos com Modo Púlpito, Atlas Bíblico, Léxico Hebraico e Grego e referências ABNT/SBL.">
+  <link rel="icon" type="image/svg+xml" href="/static/assets/icon-sola.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#855228">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <!-- Navegação Editorial Flutuante (Glass Nav inspirada no Anselm Project) -->
+  <header class="site-header no-print" role="banner">
+    <nav class="nav-glass" aria-label="Navegação principal">
+      <a href="#inicio" class="brand" data-nav="inicio">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">Sola Scriptura</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#biblia" data-nav="biblia">Bíblia</a></li>
+        <li>
+          <a href="#temas" data-nav="temas" class="nav-link-topics">
+            Temas
+            <span class="nav-lock-badge" id="nav-topics-badge" title="Acesso gratuito mediante login por e-mail">Login</span>
+          </a>
+        </li>
+        <li><a href="#estudos" data-nav="estudos">Estudos</a></li>
+        <li><a href="#sermoes" data-nav="sermoes">Sermões</a></li>
+        <li><a href="#conexoes" data-nav="conexoes">Conexões</a></li>
+        <li class="nav-dropdown-wrap">
+          <button type="button" class="nav-more-btn" id="nav-more-btn" aria-expanded="false" aria-haspopup="true">
+            Acervo ▾
+          </button>
+          <div class="nav-dropdown" id="nav-more-menu" hidden>
+            <a href="#series" data-nav="series">Séries Expositivas (Igrejas)</a>
+            <a href="#manual" data-nav="manual">Manual de Pregação Expositiva</a>
+            <a href="#atlas" data-nav="atlas">Atlas Bíblico Cartográfico</a>
+            <a href="#lexico" data-nav="lexico">Léxico Hebraico &amp; Grego</a>
+            <a href="#biblioteca" data-nav="biblioteca">Biblioteca &amp; Comentários</a>
+            <a href="#citacoes" data-nav="citacoes">Citações (ABNT / SBL)</a>
+          </div>
+        </li>
+        <li id="nav-curator-li" hidden>
+          <a href="#curador" data-nav="curador" class="nav-curator-link">Curadoria</a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="theme-switcher" role="group" aria-label="Ambiente de leitura">
+          <button type="button" class="theme-opt" data-theme-set="light" title="Ambiente Claro">Claro</button>
+          <button type="button" class="theme-opt active" data-theme-set="sepia" title="Ambiente Sépia (Pergaminho)">Sépia</button>
+          <button type="button" class="theme-opt" data-theme-set="dark" title="Ambiente Noturno">Noite</button>
+        </div>
+
+        <button type="button" class="tool-chip" id="btn-install-pwa" hidden title="Instalar aplicativo offline">Instalar</button>
+
+        <div id="nav-auth-slot">
+          <button type="button" class="btn-nav-auth" id="open-auth-btn">Entrar</button>
+        </div>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#inicio" data-nav="inicio">Início</a>
+      <a href="#biblia" data-nav="biblia">Bíblia Sagrada</a>
+      <a href="#conexoes" data-nav="conexoes">Mapa de Conexões &amp; Interlinear</a>
+      <a href="#temas" data-nav="temas">Pesquisa por Assuntos e Temas</a>
+      <a href="#estudos" data-nav="estudos">Estudos Bíblicos</a>
+      <a href="#sermoes" data-nav="sermoes">Sermões &amp; Homilética</a>
+      <a href="#series" data-nav="series">Séries Expositivas (Igrejas)</a>
+      <a href="#manual" data-nav="manual">Manual de Pregação Expositiva</a>
+      <a href="#atlas" data-nav="atlas">Atlas Bíblico</a>
+      <a href="#lexico" data-nav="lexico">Léxico Hebraico e Grego</a>
+      <a href="#biblioteca" data-nav="biblioteca">Biblioteca &amp; Comentários</a>
+      <a href="#citacoes" data-nav="citacoes">Citações (ABNT / SBL)</a>
+      <a href="#curador" data-nav="curador" id="mobile-curator-link" hidden>Curadoria Privada</a>
+    </div>
+  </header>
+
+  <main id="app-main" class="no-print" tabindex="-1">
+    <!-- ===================================================================
+         VIEW 1: PÁGINA INICIAL EDITORIAL (SOLA SCRIPTURA · ESTILO ANSELM)
+         =================================================================== -->
+    <section id="view-inicio" class="view active" aria-labelledby="hero-heading">
+      <div class="hero-split">
+        <svg class="hero-threads" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true">
+          <path class="thread thread-1" d="M 335 230 C 480 230, 560 225, 680 228"></path>
+          <path class="thread thread-2" d="M 365 288 C 500 288, 560 282, 680 286"></path>
+          <path class="thread thread-3" d="M 360 344 C 505 344, 575 338, 680 342"></path>
+          <path class="thread thread-4" d="M 275 402 C 455 402, 545 366, 680 398"></path>
+        </svg>
+
+        <div class="hero-left">
+          <div class="hero-left-inner">
+            <div class="hero-verse-switcher" role="tablist" aria-label="Versículo em destaque">
+              <button type="button" class="switcher-btn active" data-hero-verse="john1" role="tab" aria-selected="true">João 1:1 · Grego</button>
+              <button type="button" class="switcher-btn" data-hero-verse="gen1" role="tab" aria-selected="false">Gênesis 1:1 · Hebraico</button>
+            </div>
+
+            <h1 id="hero-heading" class="hero-quote">
+              <span id="hero-pt-text">No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              O <strong>Sola Scriptura</strong> une fidelidade histórico-gramatical, leitura bíblica comparativa, exegese, homilética e atlas geográfico em um ambiente gratuito para estudantes e pregadores.
+            </p>
+
+            <div class="hero-cta-group">
+              <button type="button" class="btn-anselm-primary" id="hero-read-btn">
+                <span class="btn-anselm-label">Leia a Bíblia</span>
+                <span class="btn-anselm-arrow" aria-hidden="true">→</span>
+              </button>
+
+              <button type="button" class="btn-anselm-secondary" id="hero-topics-btn">
+                Pesquisar por Assuntos e Temas
+              </button>
+            </div>
+
+            <div class="hero-stats" id="hero-stats" aria-label="Acervo disponível">
+              <span><strong>ARC 1911</strong> &amp; Geneva 1587</span>
+              <span aria-hidden="true">·</span>
+              <span id="stat-xrefs">50.905 referências cruzadas</span>
+              <span aria-hidden="true">·</span>
+              <span id="stat-topics">16 estudos temáticos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <img
+            src="/static/assets/papyrus-hero.jpg"
+            alt="Fragmento de papiro bíblico antigo sob luz lateral quente"
+            class="hero-papyrus-img"
+            fetchpriority="high"
+          >
+          <div class="hero-papyrus-overlay"></div>
+          <div class="hero-original-text">
+            <p class="original-script" id="hero-orig-text" lang="grc">
+              ἐν ἀρχῇ ἦν ὁ λόγος,<br>
+              καὶ ὁ λόγος ἦν πρὸς<br>
+              τὸν θεόν, καὶ θεὸς ἦν ὁ<br>
+              λόγος.
+            </p>
+            <p class="original-caption" id="hero-orig-caption">
+              Textus Receptus · João 1:1 · Grego Koiné
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pilares do Ecossistema Sola Scriptura -->
+      <div class="editorial-section">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">Soli Deo Gloria · Rigor Histórico-Gramatical</p>
+            <h2>Da leitura devocional ao púlpito, tudo conectado às Escrituras.</h2>
+            <p class="lead">
+              Leia gratuitamente edições clássicas em domínio público, navegue pelo Atlas e pelo Léxico Hebraico/Grego — e entre gratuitamente com seu e-mail para liberar a Pesquisa por Assuntos e Temas, Cadernos Exegéticos e Sermões com Modo Púlpito.
+            </p>
+          </div>
+
+          <div class="feature-spread">
+            <article class="feature-panel">
+              <p class="panel-kicker">01 · Leitura &amp; Exegese</p>
+              <h3>Bíblia Comparativa &amp; Referências</h3>
+              <p>
+                Leia a Almeida Revista e Corrigida 1911 lado a lado com a Geneva Bible 1587, com notas marginais, 50 mil referências cruzadas e comentários sincronizados por versículo.
+              </p>
+              <a href="#biblia" class="editorial-link" data-nav="biblia">Abrir Leitor Bíblico →</a>
+            </article>
+
+            <article class="feature-panel feature-panel-highlight">
+              <p class="panel-kicker">02 · Acesso Gratuito por E-mail</p>
+              <h3>Pesquisa por Assuntos e Temas</h3>
+              <p>
+                Ao entrar com sua conta de e-mail, desbloqueie a pesquisa unificada por doutrinas e temas em toda a Bíblia, comentários, dicionários e léxico, com envio direto para seus cadernos.
+              </p>
+              <a href="#temas" class="editorial-link" data-nav="temas">Explorar Assuntos e Temas →</a>
+            </article>
+
+            <article class="feature-panel">
+              <p class="panel-kicker">03 · Formação &amp; Pregação</p>
+              <h3>Estudos, Sermões &amp; Modo Púlpito</h3>
+              <p>
+                Estruture estudos indutivos e sermões expositivos com Checklist Expositivo, cronômetro no Modo Púlpito, Citações ABNT/SBL e exportação editorial em PDF A4.
+              </p>
+              <a href="#sermoes" class="editorial-link" data-nav="sermoes">Abrir Oficina Homilética →</a>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mesa de Estudos / Atlas & Léxico -->
+      <div class="editorial-band">
+        <div class="container study-showcase">
+          <div class="study-showcase-media">
+            <img
+              src="/static/assets/study-desk.jpg"
+              alt="Mesa clássica de estudos bíblicos com Bíblia aberta, caderno de linho e caneta tinteiro"
+              loading="lazy"
+            >
+          </div>
+          <div class="study-showcase-copy">
+            <p class="eyebrow">Originais &amp; Geografia Bíblica</p>
+            <h2>Léxico Hebraico e Grego + Atlas Cartográfico</h2>
+            <p>
+              Aprofunde palavras-chave como <em>Elohim</em>, <em>Chesed</em>, <em>Shalom</em>, <em>Logos</em> e <em>Cháris</em>, e percorra no mapa os cenários dos Evangelhos, das viagens de Paulo e do Êxodo.
+            </p>
+            <div class="quick-start-links">
+              <button type="button" class="btn-outline" data-jump-book="43" data-jump-chapter="1">Ler João 1</button>
+              <button type="button" class="btn-outline" data-nav="atlas">Explorar Atlas Bíblico</button>
+              <button type="button" class="btn-outline" data-nav="lexico">Abrir Léxico Original</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 2: LEITOR BÍBLICO COMPLETO (PÚBLICO / GRATUITO)
+         =================================================================== -->
+    <section id="view-biblia" class="view" aria-labelledby="reader-chapter-title">
+      <div class="reader-toolbar">
+        <div class="container reader-toolbar-inner">
+          <div class="toolbar-selectors">
+            <label class="sr-only" for="select-version">Tradução principal</label>
+            <select id="select-version" class="editorial-select" title="Tradução principal"></select>
+
+            <label class="sr-only" for="select-book">Livro da Bíblia</label>
+            <select id="select-book" class="editorial-select" title="Livro"></select>
+
+            <label class="sr-only" for="select-chapter">Capítulo</label>
+            <select id="select-chapter" class="editorial-select select-narrow" title="Capítulo"></select>
+          </div>
+
+          <div class="toolbar-controls">
+            <label class="sr-only" for="select-compare">Comparar com tradução</label>
+            <select id="select-compare" class="editorial-select select-compare" title="Comparar lado a lado">
+              <option value="">Sem comparação paralela</option>
+            </select>
+
+            <div class="font-size-group" role="group" aria-label="Tamanho do texto">
+              <button type="button" class="tool-chip" id="font-dec" title="Diminuir fonte">A−</button>
+              <button type="button" class="tool-chip" id="font-inc" title="Aumentar fonte">A+</button>
+            </div>
+
+            <button type="button" class="tool-chip active" id="toggle-refs-btn" aria-pressed="true" title="Mostrar indicadores de referências cruzadas">
+              Refs
+            </button>
+
+            <button type="button" class="tool-chip" id="btn-tts-chapter" title="Ouvir capítulo em voz alta">
+              🔊 Ouvir
+            </button>
+            <select id="tts-rate-select" class="editorial-select select-narrow" title="Velocidade da narração" aria-label="Velocidade da leitura em voz alta">
+              <option value="0.85">0.85×</option>
+              <option value="1" selected>1.0×</option>
+              <option value="1.25">1.25×</option>
+            </select>
+            <button type="button" class="tool-chip" id="btn-chapter-graph" title="Ver mapa de conexões deste capítulo">
+              Conexões ↗
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container reader-workspace" id="reader-workspace">
+        <article class="reader-column" aria-live="polite">
+          <header class="chapter-header">
+            <p class="chapter-meta" id="reader-meta-line">Almeida Revista e Corrigida 1911 · Domínio Público</p>
+            <h1 id="reader-chapter-title">João 1</h1>
+            <p class="chapter-hint">Clique em qualquer versículo para abrir referências cruzadas, análise interlinear palavra por palavra, comentários e anotações.</p>
+          </header>
+
+          <div id="verses-container" class="verses-list">
+            <p class="loading-state">Carregando capítulo…</p>
+          </div>
+
+          <nav class="chapter-pagination" aria-label="Navegação entre capítulos">
+            <button type="button" class="btn-outline" id="btn-prev-chapter">← Capítulo anterior</button>
+            <button type="button" class="btn-outline" id="btn-next-chapter">Próximo capítulo →</button>
+          </nav>
+        </article>
+
+        <aside class="study-drawer" id="study-drawer" aria-label="Painel de estudo do versículo">
+          <div class="study-drawer-header">
+            <div>
+              <p class="eyebrow">Painel de Estudo</p>
+              <h2 id="study-verse-ref">Selecione um versículo</h2>
+            </div>
+            <div class="study-verse-actions" id="study-verse-actions" hidden>
+              <button type="button" class="tool-chip" id="btn-bookmark-verse" title="Salvar nos favoritos">★ Salvar</button>
+              <button type="button" class="tool-chip" id="btn-copy-verse" title="Copiar versículo">Copiar</button>
+            </div>
+          </div>
+
+          <div id="study-empty" class="study-empty">
+            <p>Clique em qualquer versículo ao lado para visualizar:</p>
+            <ul>
+              <li><strong>Referências cruzadas</strong> com o texto completo de cada passagem relacionada</li>
+              <li><strong>Estúdio Interlinear</strong> com raízes Hebraicas/Gregas, Strong e ocorrências</li>
+              <li><strong>Comentários expositivos</strong> sincronizados ao versículo</li>
+              <li><strong>Anotações pessoais</strong> salvas na sua conta gratuita</li>
+            </ul>
+          </div>
+
+          <div id="study-content" hidden>
+            <blockquote id="study-verse-quote" class="study-quote"></blockquote>
+
+            <div class="study-tabs" role="tablist" aria-label="Abas de estudo">
+              <button type="button" class="study-tab active" data-study-tab="xrefs" role="tab" aria-selected="true">
+                Refs <span class="count-pill" id="count-xrefs">0</span>
+              </button>
+              <button type="button" class="study-tab" data-study-tab="interlinear" role="tab" aria-selected="false">
+                Interlinear
+              </button>
+              <button type="button" class="study-tab" data-study-tab="commentaries" role="tab" aria-selected="false">
+                Comentários <span class="count-pill" id="count-comms">0</span>
+              </button>
+              <button type="button" class="study-tab" data-study-tab="compare" role="tab" aria-selected="false">
+                Versões
+              </button>
+              <button type="button" class="study-tab" data-study-tab="notes" role="tab" aria-selected="false">
+                Notas
+              </button>
+            </div>
+
+            <div id="panel-xrefs" class="study-tabpanel active"></div>
+            <div id="panel-interlinear" class="study-tabpanel" hidden></div>
+            <div id="panel-commentaries" class="study-tabpanel" hidden></div>
+            <div id="panel-compare" class="study-tabpanel" hidden></div>
+            <div id="panel-notes" class="study-tabpanel" hidden>
+              <div id="notes-login-prompt" class="inline-gate" hidden>
+                <p>Faça login gratuito com seu e-mail para registrar anotações pessoais neste versículo.</p>
+                <button type="button" class="btn-primary-sm" data-open-auth="login">Entrar com E-mail</button>
+              </div>
+              <form id="verse-note-form" class="note-form" hidden>
+                <label for="verse-note-textarea" class="field-label">Sua anotação de estudo</label>
+                <textarea id="verse-note-textarea" rows="6" placeholder="Registre observações exegéticas, aplicações ou esboços…"></textarea>
+                <div class="note-form-footer">
+                  <span id="note-status" class="status-msg" aria-live="polite"></span>
+                  <button type="submit" class="btn-primary-sm">Salvar anotação</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div id="footnote-popover" class="footnote-popover" role="dialog" aria-label="Nota de rodapé" hidden>
+        <div class="footnote-popover-head">
+          <span class="eyebrow">Nota Marginal</span>
+          <button type="button" class="close-x" id="close-footnote-popover" aria-label="Fechar nota">×</button>
+        </div>
+        <p id="footnote-popover-body"></p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 3: PESQUISA POR ASSUNTOS E TEMAS (REQUER LOGIN GRATUITO)
+         =================================================================== -->
+    <section id="view-temas" class="view" aria-labelledby="topics-heading">
+      <div class="container page-container">
+        <header class="page-header page-header-flex">
+          <div>
+            <p class="eyebrow">Pesquisa Temática Unificada</p>
+            <h1 id="topics-heading">Pesquisa por Assuntos e Temas</h1>
+            <p class="lead">
+              Investigue doutrinas, temas devocionais e palavras-chave em toda a Bíblia, comentários expositivos, livros de referência e léxico original.
+            </p>
+          </div>
+          <button type="button" class="btn-outline" id="btn-print-topics" hidden>Imprimir / PDF</button>
+        </header>
+
+        <div id="topics-auth-gate" class="auth-gate-card" hidden>
+          <div class="auth-gate-grid">
+            <div class="auth-gate-info">
+              <p class="eyebrow">Acesso 100% Gratuito</p>
+              <h2>Entre com sua conta de e-mail para liberar Assuntos, Estudos e Sermões</h2>
+              <p>O cadastro é gratuito e desbloqueia todo o ambiente de pesquisa e produção teológica:</p>
+              <ul class="gate-benefits">
+                <li><strong>Pesquisa inteligente por assuntos e temas</strong> em 62 mil versículos, comentários e léxico</li>
+                <li><strong>Cadernos de Estudos Bíblicos</strong> salvos permanentemente na sua conta</li>
+                <li><strong>Oficina de Sermões &amp; Modo Púlpito</strong> com cronômetro e exportação em PDF A4</li>
+                <li><strong>Favoritos, anotações por versículo e bibliografia ABNT/SBL</strong></li>
+              </ul>
+              <div class="gate-preview-pills" id="gate-preview-pills" aria-label="Prévia de temas disponíveis"></div>
+            </div>
+
+            <div class="auth-gate-form-wrap">
+              <div class="auth-mode-tabs" role="tablist">
+                <button type="button" class="auth-tab active" data-gate-mode="register" role="tab" aria-selected="true">Criar conta gratuita</button>
+                <button type="button" class="auth-tab" data-gate-mode="login" role="tab" aria-selected="false">Já tenho conta</button>
+              </div>
+
+              <form id="gate-auth-form" class="auth-form" novalidate>
+                <div class="form-field" id="gate-name-field">
+                  <label for="gate-name">Seu nome</label>
+                  <input type="text" id="gate-name" name="name" autocomplete="name" placeholder="Ex.: Maria Oliveira">
+                </div>
+                <div class="form-field">
+                  <label for="gate-email">E-mail</label>
+                  <input type="email" id="gate-email" name="email" required autocomplete="email" placeholder="voce@exemplo.com">
+                </div>
+                <div class="form-field">
+                  <label for="gate-password">Senha (mínimo 6 caracteres)</label>
+                  <input type="password" id="gate-password" name="password" required minlength="6" autocomplete="new-password" placeholder="••••••••">
+                </div>
+                <p id="gate-auth-error" class="form-error" role="alert" aria-live="polite"></p>
+                <button type="submit" class="btn-primary-full" id="gate-submit-btn">Criar conta gratuita e liberar acesso</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div id="topics-workspace" hidden>
+          <form id="topics-search-form" class="search-workbench" role="search">
+            <div class="search-bar-row">
+              <label class="sr-only" for="topics-query">Pesquisar assunto, tema ou palavra</label>
+              <input
+                type="search"
+                id="topics-query"
+                class="search-input-lg"
+                placeholder="Digite um assunto, tema ou palavra… ex.: graça, oração, família, pastor, aliança, logos"
+              >
+              <button type="submit" class="btn-primary-lg">Pesquisar</button>
+            </div>
+
+            <div class="search-filters-row">
+              <label class="filter-group">
+                <span>Fonte</span>
+                <select id="filter-source" class="editorial-select">
+                  <option value="all">Todas as fontes</option>
+                  <option value="topics">Estudos Temáticos</option>
+                  <option value="bible">Versículos da Bíblia</option>
+                  <option value="modules">Comentários, Livros e Dicionários</option>
+                  <option value="lexicon">Léxico Hebraico / Grego</option>
+                </select>
+              </label>
+
+              <label class="filter-group">
+                <span>Testamento</span>
+                <select id="filter-testament" class="editorial-select">
+                  <option value="ALL">Antigo e Novo</option>
+                  <option value="AT">Antigo Testamento</option>
+                  <option value="NT">Novo Testamento</option>
+                </select>
+              </label>
+
+              <label class="filter-group">
+                <span>Tradução</span>
+                <select id="filter-version" class="editorial-select"></select>
+              </label>
+
+              <button type="button" class="tool-chip" id="clear-topics-search" hidden>Limpar busca</button>
+            </div>
+
+            <div class="quick-topic-chips" aria-label="Sugestões rápidas de pesquisa">
+              <span>Sugestões:</span>
+              <button type="button" class="chip-suggest" data-suggest="graça">Graça</button>
+              <button type="button" class="chip-suggest" data-suggest="oração">Oração</button>
+              <button type="button" class="chip-suggest" data-suggest="salvação">Salvação</button>
+              <button type="button" class="chip-suggest" data-suggest="sabedoria">Sabedoria</button>
+              <button type="button" class="chip-suggest" data-suggest="família">Família</button>
+              <button type="button" class="chip-suggest" data-suggest="pastor">Pastor</button>
+              <button type="button" class="chip-suggest" data-suggest="aliança">Aliança</button>
+            </div>
+          </form>
+
+          <div id="topics-search-results" class="search-results-area" hidden></div>
+
+          <!-- Consulta Exegética Inteligente (Escrituras + Base Teológica Interna) -->
+          <section class="generator-card" style="margin-bottom:2rem;">
+            <form id="rag-research-form">
+              <div class="generator-head">
+                <div>
+                  <p class="eyebrow">Síntese Exegética &amp; Teológica</p>
+                  <h2>Faça uma pergunta bíblica ou doutrinária complexa</h2>
+                </div>
+                <button type="submit" class="btn-primary-sm" id="btn-run-rag">✨ Sintetizar Resposta</button>
+              </div>
+              <div class="search-bar-row">
+                <label class="sr-only" for="rag-question-input">Pergunta bíblica ou teológica</label>
+                <input
+                  type="text"
+                  id="rag-question-input"
+                  class="search-input-lg"
+                  placeholder="Ex.: Como Efésios 2 relaciona graça, fé e boas obras? Ou: Qual o papel das alianças em Cristo?"
+                >
+              </div>
+            </form>
+            <div id="rag-research-results" style="margin-top:1.1rem;" hidden></div>
+          </section>
+
+          <div id="topic-detail-view" class="topic-detail-card" hidden></div>
+          <div id="topics-directory" class="topics-directory"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 4: CADERNO DE ESTUDOS BÍBLICOS (PERSISTIDO NA CONTA DO USUÁRIO)
+         =================================================================== -->
+    <section id="view-estudos" class="view" aria-labelledby="studies-heading">
+      <div class="container page-container">
+        <header class="page-header page-header-flex">
+          <div>
+            <p class="eyebrow">Caderno Exegético &amp; Hermenêutico</p>
+            <h1 id="studies-heading">Estudos Bíblicos</h1>
+            <p class="lead">Estruture estudos indutivos com contexto histórico, idiomas originais, teologia bíblica e aplicação prática, salvos na sua conta.</p>
+          </div>
+          <div class="header-actions-group" id="studies-header-actions" hidden>
+            <button type="button" class="btn-primary-sm" id="btn-print-study">Imprimir / PDF</button>
+            <button type="button" class="btn-outline" id="btn-share-study">Compartilhar Link</button>
+            <button type="button" class="btn-outline" id="btn-study-to-sermon">Gerar Sermão →</button>
+            <button type="button" class="btn-outline" id="btn-new-study">+ Novo Estudo</button>
+          </div>
+        </header>
+
+        <div id="studies-login-gate" class="inline-gate-card" hidden>
+          <h2>Entre gratuitamente com seu e-mail para criar e salvar Estudos Bíblicos</h2>
+          <p>Seus cadernos exegéticos ficam guardados na sua conta e podem ser exportados em PDF A4 ou convertidos em sermões.</p>
+          <button type="button" class="btn-primary-lg" data-open-auth="register">Criar conta gratuita / Entrar</button>
+        </div>
+
+        <div id="studies-workspace" hidden>
+          <!-- Gerador Assistido de Estudo Completo -->
+          <form id="study-generator-form" class="generator-card">
+            <div class="generator-head">
+              <div>
+                <p class="eyebrow">Gerador Exegético (Método Histórico-Gramatical)</p>
+                <h2>Criar caderno completo a partir de uma passagem ou tema</h2>
+              </div>
+              <button type="submit" class="btn-primary-sm" id="btn-generate-study">✨ Gerar Estudo Completo</button>
+            </div>
+            <div class="generator-grid-3">
+              <div class="form-field">
+                <label for="gen-study-passage">Passagem Bíblica</label>
+                <input type="text" id="gen-study-passage" placeholder="Ex.: João 1:1-14 ou Salmos 23:1-6" value="João 1:1-5">
+              </div>
+              <div class="form-field">
+                <label for="gen-study-theme">Tema / Disciplina Teológica</label>
+                <input type="text" id="gen-study-theme" placeholder="Ex.: Cristologia &amp; O Verbo Eterno" value="Cristologia e o Verbo Eterno">
+              </div>
+              <div class="form-field">
+                <label for="gen-study-level">Formato do Estudo</label>
+                <select id="gen-study-level" class="editorial-select">
+                  <option value="Estudo Exegético & Indutivo">Estudo Exegético &amp; Indutivo</option>
+                  <option value="Escola Bíblica Dominical (EBD)">Escola Bíblica Dominical (EBD)</option>
+                  <option value="Pequeno Grupo / Célula">Pequeno Grupo / Célula</option>
+                  <option value="Seminário & Aprofundamento Teológico">Seminário &amp; Aprofundamento Teológico</option>
+                </select>
+              </div>
+            </div>
+          </form>
+
+          <div class="workspace-2col">
+            <aside class="workspace-sidebar">
+              <div class="panel-box">
+                <p class="eyebrow">Meus Cadernos</p>
+                <div id="studies-list" class="item-list"></div>
+              </div>
+
+              <div class="panel-box">
+                <p class="eyebrow">Subsídios Exegéticos Rápidos</p>
+                <p class="panel-hint">Adicione automaticamente novas seções ancoradas no texto bíblico e no léxico:</p>
+                <div class="stack-buttons">
+                  <button type="button" class="tool-chip-full" data-gen-block="Análise Lexical (Hebraico / Grego)">✨ Gerar Análise Lexical (Originais)</button>
+                  <button type="button" class="tool-chip-full" data-gen-block="Contexto Histórico-Cultural">🏛️ Gerar Contexto Histórico</button>
+                  <button type="button" class="tool-chip-full" data-gen-block="Perguntas para Discussão em Grupo">💬 Gerar Perguntas de Aplicação</button>
+                </div>
+              </div>
+            </aside>
+
+            <div class="workspace-editor" id="study-editor-area"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 5: SERMÕES & HOMILÉTICA + MODO PÚLPITO (PERSISTIDO)
+         =================================================================== -->
+    <section id="view-sermoes" class="view" aria-labelledby="sermons-heading">
+      <div class="container page-container">
+        <header class="page-header page-header-flex">
+          <div>
+            <p class="eyebrow">Oficina de Homilética &amp; Pregação Expositiva</p>
+            <h1 id="sermons-heading">Sermões &amp; Homilética</h1>
+            <p class="lead">Estruture sermões fiéis à perícope, acompanhe o Checklist Expositivo, pregue no Modo Púlpito com cronômetro e exporte em PDF A4.</p>
+          </div>
+          <div class="header-actions-group">
+            <button type="button" class="btn-outline" data-nav="manual">Manual Expositivo</button>
+            <button type="button" class="btn-outline" data-nav="series">Séries Expositivas</button>
+            <span class="header-actions-group" id="sermons-header-actions" hidden>
+              <button type="button" class="btn-primary-sm" id="btn-print-sermon">Imprimir / PDF</button>
+              <button type="button" class="btn-outline" id="btn-share-sermon">Compartilhar</button>
+              <button type="button" class="btn-outline" id="btn-open-pulpit">Modo Púlpito</button>
+              <button type="button" class="btn-outline" id="btn-new-sermon">+ Esboço</button>
+            </span>
+          </div>
+        </header>
+
+        <div id="sermons-login-gate" class="inline-gate-card" hidden>
+          <h2>Entre gratuitamente com seu e-mail para estruturar Sermões e usar o Modo Púlpito</h2>
+          <p>Seus esboços expositivos, base histórico-gramatical e divisões ficam salvos na sua conta.</p>
+          <div class="header-actions-group" style="justify-content:center;">
+            <button type="button" class="btn-primary-lg" data-open-auth="register">Criar conta gratuita / Entrar</button>
+            <button type="button" class="btn-outline" data-nav="manual">Ler Manual de Pregação Expositiva (Aberto)</button>
+          </div>
+        </div>
+
+        <div id="sermons-workspace" hidden>
+          <form id="sermon-generator-form" class="generator-card">
+            <div class="generator-head">
+              <div>
+                <p class="eyebrow">Assistente Homilético Histórico-Gramatical</p>
+                <h2>Montar estrutura completa fiel à perícope</h2>
+              </div>
+              <button type="submit" class="btn-primary-sm" id="btn-generate-sermon">✨ Montar Sermão Completo</button>
+            </div>
+            <div class="generator-grid-4">
+              <div class="form-field">
+                <label for="gen-sermon-passage">Passagem Bíblica *</label>
+                <input type="text" id="gen-sermon-passage" required placeholder="Ex.: Efésios 2:1-10" value="Efésios 2:1-10">
+              </div>
+              <div class="form-field">
+                <label for="gen-sermon-theme">Tema / Foco *</label>
+                <input type="text" id="gen-sermon-theme" required placeholder="Ex.: A Graça Soberana" value="A Graça Soberana em Cristo">
+              </div>
+              <div class="form-field">
+                <label for="gen-sermon-style">Estilo Homilético</label>
+                <select id="gen-sermon-style" class="editorial-select">
+                  <option value="Expositivo">Expositivo</option>
+                  <option value="Temático">Temático</option>
+                  <option value="Textual">Textual</option>
+                  <option value="Narrativo">Narrativo</option>
+                  <option value="Apologético">Apologético</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="gen-sermon-audience">Público / Ocasião</label>
+                <input type="text" id="gen-sermon-audience" value="Igreja Local — Culto Dominical">
+              </div>
+            </div>
+          </form>
+
+          <div class="workspace-2col">
+            <aside class="workspace-sidebar">
+              <div class="panel-box">
+                <p class="eyebrow">Meus Sermões</p>
+                <div id="sermons-list" class="item-list"></div>
+              </div>
+
+              <div class="panel-box" id="sermon-checklist-box"></div>
+            </aside>
+
+            <div class="workspace-editor" id="sermon-editor-area"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 5B: MANUAL DE PREGAÇÃO EXPOSITIVA (PÚBLICO / INTERATIVO + PDF A4)
+         =================================================================== -->
+    <section id="view-manual" class="view" aria-labelledby="manual-heading">
+      <div class="container page-container">
+        <header class="page-header page-header-flex">
+          <div>
+            <p class="eyebrow">Formação Ministerial · Método Histórico-Gramatical</p>
+            <h1 id="manual-heading">Manual de Pregação Expositiva</h1>
+            <p class="lead">
+              Um guia prático em 7 etapas, quadro de gêneros literários, os 11 elementos essenciais do sermão expositivo e 2 modelos completos (Jonas 1 e Rute 1) prontos para levar à Oficina de Sermões.
+            </p>
+          </div>
+          <div class="header-actions-group">
+            <button type="button" class="btn-primary-sm" id="btn-print-manual">Imprimir / PDF A4</button>
+            <button type="button" class="btn-outline" data-nav="sermoes">Ir para Oficina de Sermões →</button>
+          </div>
+        </header>
+
+        <nav class="manual-subnav" aria-label="Seções do Manual">
+          <button type="button" class="tool-chip active" data-manual-tab="all">Manual Completo</button>
+          <button type="button" class="tool-chip" data-manual-tab="steps">7 Passos da Preparação</button>
+          <button type="button" class="tool-chip" data-manual-tab="genres">Gêneros Literários</button>
+          <button type="button" class="tool-chip" data-manual-tab="elements">11 Elementos Essenciais</button>
+          <button type="button" class="tool-chip" data-manual-tab="models">Modelos: Jonas &amp; Rute</button>
+        </nav>
+
+        <div id="manual-content" class="manual-body"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 5C: MAPA VISUAL DE CONEXÕES BÍBLICAS + ESTÚDIO INTERLINEAR (PÚBLICO)
+         =================================================================== -->
+    <section id="view-conexoes" class="view" aria-labelledby="conexoes-heading">
+      <div class="container page-container">
+        <header class="page-header page-header-flex">
+          <div>
+            <p class="eyebrow">Intertextualidade Canônica · 50.905+ Referências Cruzadas</p>
+            <h1 id="conexoes-heading">Mapa de Conexões &amp; Estúdio Interlinear</h1>
+            <p class="lead">
+              Visualize os arcos de referências cruzadas de Gênesis a Apocalipse, filtre conexões entre o Antigo e o Novo Testamento e analise versículos palavra por palavra nos idiomas originais.
+            </p>
+          </div>
+          <div class="header-actions-group">
+            <button type="button" class="btn-outline" id="btn-graph-reset">Todos os 66 livros</button>
+            <button type="button" class="btn-primary-sm" data-nav="biblia">Abrir Leitor Bíblico →</button>
+          </div>
+        </header>
+
+        <div class="panel-box" style="margin-bottom:1.5rem;">
+          <div class="graph-toolbar">
+            <div class="pills-wrap" role="tablist" aria-label="Escopo das conexões">
+              <button type="button" class="tool-chip active" data-graph-scope="ALL">Toda a Bíblia</button>
+              <button type="button" class="tool-chip" data-graph-scope="OT_NT">Pontes AT ↔ NT</button>
+              <button type="button" class="tool-chip" data-graph-scope="OT">Antigo Testamento</button>
+              <button type="button" class="tool-chip" data-graph-scope="NT">Novo Testamento</button>
+            </div>
+            <div class="graph-book-filter">
+              <label for="graph-book-select" class="sr-only">Focar em livro específico</label>
+              <select id="graph-book-select" class="editorial-select">
+                <option value="">Todos os 66 livros (Arco Geral)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="graph-stats-bar" class="graph-stats-bar"></div>
+          <div id="bible-arc-canvas" class="bible-arc-canvas" aria-label="Arco visual de conexões bíblicas">
+            <p class="loading-state">Construindo arcos canônicos de Gênesis a Apocalipse…</p>
+          </div>
+          <div id="graph-hover-caption" class="panel-hint" style="margin-top:0.65rem;">
+            Passe o mouse ou clique em qualquer livro na base para destacar suas conexões em toda a Escritura.
+          </div>
+        </div>
+
+        <div class="workspace-2col" style="grid-template-columns:1fr 1fr;">
+          <section class="panel-box">
+            <div class="panel-head-inline" style="margin-bottom:0.75rem;">
+              <div>
+                <p class="eyebrow" style="margin:0;">Estúdio Interlinear</p>
+                <h2 style="font-family:var(--font-display);margin:0.15rem 0 0;">Análise Palavra por Palavra</h2>
+              </div>
+              <div class="header-actions-group">
+                <select id="il-book-select" class="editorial-select" style="max-width:140px;"></select>
+                <input type="number" id="il-chapter-input" min="1" value="1" class="editorial-select select-narrow" style="width:68px;" aria-label="Capítulo">
+                <input type="number" id="il-verse-input" min="1" value="1" class="editorial-select select-narrow" style="width:68px;" aria-label="Versículo">
+                <button type="button" class="btn-primary-sm" id="btn-run-interlinear">Analisar</button>
+              </div>
+            </div>
+            <div id="studio-interlinear-body">
+              <p class="loading-state">Carregando análise interlinear de João 1:1…</p>
+            </div>
+          </section>
+
+          <section class="panel-box">
+            <p class="eyebrow">Teia do Capítulo &amp; Pares Principais</p>
+            <h2 id="graph-pairs-heading" style="font-family:var(--font-display);margin:0.15rem 0 0.75rem;">Conexões em Destaque</h2>
+            <div id="graph-pairs-list">
+              <p class="loading-state">Carregando pares de referências cruzadas…</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 5D: WORKSPACE DE IGREJAS — PLANEJADOR DE SÉRIES EXPOSITIVAS
+         =================================================================== -->
+    <section id="view-series" class="view" aria-labelledby="series-heading">
+      <div class="container page-container">
+        <header class="page-header page-header-flex">
+          <div>
+            <p class="eyebrow">Workspace de Igrejas &amp; Seminários</p>
+            <h1 id="series-heading">Planejador de Séries Expositivas</h1>
+            <p class="lead">
+              Escolha um livro bíblico, defina a duração da série em domingos e gere com 1 clique o trio semanal sincronizado: Sermão no Modo Púlpito + Guia de EBD/Célula + Devocional da Semana.
+            </p>
+          </div>
+          <div class="header-actions-group" id="series-header-actions" hidden>
+            <button type="button" class="btn-outline" id="btn-share-series">Compartilhar Calendário</button>
+            <button type="button" class="btn-outline" data-nav="sermoes">Ir para Sermões →</button>
+          </div>
+        </header>
+
+        <div id="series-login-gate" class="inline-gate-card" hidden>
+          <h2>Entre gratuitamente com seu e-mail para planejar Séries Expositivas</h2>
+          <p>Organize o calendário de pregação da igreja por livro bíblico, gere sermões, guias de pequenos grupos e compartilhe links somente leitura com sua congregação.</p>
+          <button type="button" class="btn-primary-lg" data-open-auth="register">Criar conta gratuita / Entrar</button>
+        </div>
+
+        <div id="series-workspace" hidden>
+          <form id="series-create-form" class="generator-card">
+            <div class="generator-head">
+              <div>
+                <p class="eyebrow">Nova Série Expositiva</p>
+                <h2>Dividir um livro bíblico em domingos no calendário</h2>
+              </div>
+              <button type="submit" class="btn-primary-sm" id="btn-create-series">+ Criar Série no Calendário</button>
+            </div>
+            <div class="generator-grid-4">
+              <div class="form-field">
+                <label for="series-book-select">Livro Bíblico</label>
+                <select id="series-book-select" class="editorial-select"></select>
+              </div>
+              <div class="form-field">
+                <label for="series-weeks-input">Semanas (2 a 24)</label>
+                <input type="number" id="series-weeks-input" min="2" max="24" value="6">
+              </div>
+              <div class="form-field">
+                <label for="series-start-date">Domingo Inicial</label>
+                <input type="date" id="series-start-date">
+              </div>
+              <div class="form-field">
+                <label for="series-title-input">Título da Série (opcional)</label>
+                <input type="text" id="series-title-input" placeholder="Ex.: Graça e Unidade em Efésios">
+              </div>
+            </div>
+          </form>
+
+          <div class="workspace-2col">
+            <aside class="workspace-sidebar">
+              <div class="panel-box">
+                <p class="eyebrow">Minhas Séries</p>
+                <div id="series-list" class="item-list"></div>
+              </div>
+            </aside>
+            <div class="workspace-editor" id="series-detail-area"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 5E: LEITURA PÚBLICA COMPARTILHADA (#compartilhado/<token>)
+         =================================================================== -->
+    <section id="view-compartilhado" class="view" aria-labelledby="shared-heading">
+      <div class="container page-container" style="max-width:860px;">
+        <div id="shared-view-body" class="panel-box">
+          <p class="loading-state">Carregando material compartilhado…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 6: ATLAS BÍBLICO INTERATIVO (PÚBLICO / ABERTO)
+         =================================================================== -->
+    <section id="view-atlas" class="view" aria-labelledby="atlas-heading">
+      <div class="container page-container">
+        <header class="page-header page-header-flex">
+          <div>
+            <p class="eyebrow">Cartografia Histórica &amp; Geografia</p>
+            <h1 id="atlas-heading">Atlas Bíblico</h1>
+            <p class="lead">Percorra os cenários históricos das Escrituras, alterne camadas cartográficas, consulte distâncias até Jerusalém e envie dossiês aos seus estudos.</p>
+          </div>
+          <button type="button" class="btn-primary-sm" id="btn-print-atlas">Imprimir / PDF</button>
+        </header>
+
+        <div class="atlas-era-tabs" id="atlas-era-tabs" role="tablist" aria-label="Períodos históricos"></div>
+
+        <div class="atlas-layout">
+          <div class="atlas-map-card">
+            <div class="atlas-map-bar">
+              <div>
+                <h2 id="atlas-era-title">Israel nos Tempos de Jesus</h2>
+                <p id="atlas-era-period" class="panel-hint"></p>
+              </div>
+              <div class="segmented-control" role="group" aria-label="Camada do mapa">
+                <button type="button" class="seg-btn active" data-atlas-layer="voyager">Cartográfico</button>
+                <button type="button" class="seg-btn" data-atlas-layer="topo">Relevo</button>
+                <button type="button" class="seg-btn" data-atlas-layer="satellite">Satélite</button>
+              </div>
+            </div>
+
+            <div id="atlas-map-container" class="atlas-map-canvas"></div>
+
+            <div class="atlas-map-footer">
+              <span id="atlas-coords-text"></span>
+              <span id="atlas-distance-text"></span>
+            </div>
+          </div>
+
+          <aside class="atlas-detail-col">
+            <div class="panel-box" id="atlas-location-card"></div>
+            <div class="panel-box">
+              <p class="eyebrow">Localidades do Período</p>
+              <div id="atlas-location-pills" class="pills-wrap"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 7: LÉXICO HEBRAICO E GREGO (PÚBLICO / ABERTO)
+         =================================================================== -->
+    <section id="view-lexico" class="view" aria-labelledby="lexicon-heading">
+      <div class="container page-container">
+        <header class="page-header">
+          <p class="eyebrow">Originais Bíblicos</p>
+          <h1 id="lexicon-heading">Léxico Hebraico e Grego</h1>
+          <p class="lead">
+            Termos essenciais do Antigo e Novo Testamentos com códigos Strong, transliteração, significado teológico e acesso direto aos versículos.
+          </p>
+        </header>
+
+        <div class="lexicon-controls">
+          <input type="search" id="lexicon-search" class="editorial-input" placeholder="Buscar por palavra, Strong (H430, G3056) ou significado…">
+          <div class="segmented-control" role="group" aria-label="Filtrar idioma">
+            <button type="button" class="seg-btn active" data-lex-lang="all">Todos</button>
+            <button type="button" class="seg-btn" data-lex-lang="hebrew">Hebraico (AT)</button>
+            <button type="button" class="seg-btn" data-lex-lang="greek">Grego (NT)</button>
+          </div>
+          <select id="lexicon-sort" class="editorial-select" aria-label="Ordenar léxico">
+            <option value="freq">Mais frequentes</option>
+            <option value="alpha">Ordem alfabética</option>
+          </select>
+        </div>
+
+        <div id="lexicon-grid" class="lexicon-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 8: BIBLIOTECA EDITORIAL (PÚBLICA — SEM FONTES PESSOAIS / THEWORD)
+         =================================================================== -->
+    <section id="view-biblioteca" class="view" aria-labelledby="library-heading">
+      <div class="container page-container">
+        <header class="page-header">
+          <p class="eyebrow">Acervo de Referência</p>
+          <h1 id="library-heading">Biblioteca de Comentários e Estudos</h1>
+          <p class="lead">
+            Consulte comentários expositivos, dicionários bíblico-teológicos e manuais de hermenêutica para apoiar sua leitura diária e preparação de estudos.
+          </p>
+        </header>
+
+        <div class="library-layout">
+          <aside class="library-sidebar">
+            <div class="library-filter-tabs" role="group" aria-label="Tipo de obra">
+              <button type="button" class="seg-btn active" data-lib-type="all">Todos</button>
+              <button type="button" class="seg-btn" data-lib-type="commentary">Comentários</button>
+              <button type="button" class="seg-btn" data-lib-type="dictionary">Dicionários</button>
+              <button type="button" class="seg-btn" data-lib-type="book">Livros</button>
+            </div>
+            <div id="library-modules-list" class="module-cards-list"></div>
+          </aside>
+
+          <div class="library-reader" id="library-reader">
+            <p class="loading-state">Selecione uma obra à esquerda para ler seus artigos e comentários.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 9: CITAÇÕES & BIBLIOGRAFIA (ABNT / SBL)
+         =================================================================== -->
+    <section id="view-citacoes" class="view" aria-labelledby="citations-heading">
+      <div class="container page-container">
+        <header class="page-header page-header-flex">
+          <div>
+            <p class="eyebrow">Integridade &amp; Rigor Bibliográfico</p>
+            <h1 id="citations-heading">Citações &amp; Bibliografia (ABNT / SBL)</h1>
+            <p class="lead">Registre obras consultadas em seus estudos e formate automaticamente nos padrões ABNT e Society of Biblical Literature (SBL).</p>
+          </div>
+          <div class="header-actions-group">
+            <button type="button" class="btn-primary-sm" id="btn-print-citations">Imprimir / PDF</button>
+            <button type="button" class="btn-outline" id="btn-copy-all-citations">Copiar Bibliografia</button>
+          </div>
+        </header>
+
+        <div class="workspace-2col">
+          <section class="panel-box">
+            <div class="panel-head-inline">
+              <h2>Adicionar Obra</h2>
+              <div class="segmented-control" role="group" aria-label="Padrão de citação">
+                <button type="button" class="seg-btn active" data-cit-fmt="ABNT">ABNT</button>
+                <button type="button" class="seg-btn" data-cit-fmt="SBL">SBL</button>
+              </div>
+            </div>
+            <form id="citation-form" class="auth-form">
+              <div class="form-field">
+                <label for="cit-author">Autor(es) *</label>
+                <input type="text" id="cit-author" required placeholder="Ex.: CALVINO, João">
+              </div>
+              <div class="form-field">
+                <label for="cit-title">Título da Obra ou Artigo *</label>
+                <input type="text" id="cit-title" required placeholder="Ex.: As Institutas da Religião Cristã">
+              </div>
+              <div class="form-field">
+                <label for="cit-publisher">Editora / Periódico</label>
+                <input type="text" id="cit-publisher" placeholder="Ex.: Cultura Cristã">
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="cit-city">Cidade</label>
+                  <input type="text" id="cit-city" placeholder="São Paulo">
+                </div>
+                <div class="form-field">
+                  <label for="cit-year">Ano</label>
+                  <input type="text" id="cit-year" placeholder="2024">
+                </div>
+              </div>
+              <button type="submit" class="btn-primary-full">+ Salvar Referência</button>
+            </form>
+          </section>
+
+          <section class="panel-box">
+            <div class="panel-head-inline">
+              <h2 id="citations-list-heading">Bibliografia Formatada (ABNT)</h2>
+              <span class="count-pill" id="citations-count">0</span>
+            </div>
+            <div id="citations-list"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 10: MEUS FAVORITOS E ANOTAÇÕES (#conta)
+         =================================================================== -->
+    <section id="view-conta" class="view" aria-labelledby="account-heading">
+      <div class="container page-container">
+        <header class="page-header">
+          <p class="eyebrow">Espaço Pessoal</p>
+          <h1 id="account-heading">Meus Favoritos e Anotações</h1>
+          <p class="lead" id="account-user-subtitle"></p>
+        </header>
+
+        <div class="account-grid">
+          <section class="account-panel">
+            <h2>Versículos Favoritos</h2>
+            <div id="account-bookmarks-list"></div>
+          </section>
+          <section class="account-panel">
+            <h2>Anotações Pessoais</h2>
+            <div id="account-notes-list"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 11: ÁREA PRIVADA DO CURADOR (PROTEGIDA NO BACKEND — ADMIN ONLY)
+         =================================================================== -->
+    <section id="view-curador" class="view" aria-labelledby="curator-heading">
+      <div class="container page-container">
+        <header class="page-header page-header-flex">
+          <div>
+            <p class="eyebrow">Sessão Restrita do Curador · Invisível aos Visitantes</p>
+            <h1 id="curator-heading">Curadoria, Importação &amp; Telemetria</h1>
+            <p class="lead">Gerencie seu acervo privado, importe novos módulos bíblicos ou comentários para o banco do servidor e acompanhe os acessos reais da plataforma.</p>
+          </div>
+          <div class="header-actions-group">
+            <button type="button" class="btn-outline" id="btn-curator-export">Exportar JSON</button>
+            <button type="button" class="btn-danger-sm" id="btn-curator-logout">Encerrar Curadoria</button>
+          </div>
+        </header>
+
+        <div id="curator-dashboard-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Sola Scriptura</p>
+        <p class="footer-note">Plataforma gratuita de estudos bíblicos, exegese histórico-gramatical e homilética construída sobre textos clássicos em Domínio Público.</p>
+      </div>
+      <div class="footer-right">
+        <div class="footer-links">
+          <a href="#biblia" data-nav="biblia">Bíblia</a>
+          <a href="#temas" data-nav="temas">Temas</a>
+          <a href="#estudos" data-nav="estudos">Estudos</a>
+          <a href="#sermoes" data-nav="sermoes">Sermões</a>
+          <a href="#atlas" data-nav="atlas">Atlas</a>
+          <a href="#lexico" data-nav="lexico">Léxico</a>
+        </div>
+        <!-- Gatilho silencioso (3 cliques rápidos ou Ctrl+Shift+L) para o Curador -->
+        <button type="button" class="version-trigger" id="curator-version-trigger" title="Sola Scriptura">
+          Sola Scriptura • v2.0
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Nativo <dialog> de Autenticação (Usuário ou Curador) -->
+  <dialog id="auth-dialog" class="editorial-dialog no-print" aria-labelledby="auth-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow" id="auth-dialog-eyebrow">Acesso Gratuito</p>
+          <h2 id="auth-dialog-title">Entrar com E-mail</h2>
+        </div>
+        <button type="button" class="close-x" id="close-auth-dialog" aria-label="Fechar janela">×</button>
+      </div>
+
+      <div class="auth-mode-tabs" id="modal-auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-modal-mode="login" role="tab" aria-selected="true">Entrar</button>
+        <button type="button" class="auth-tab" data-modal-mode="register" role="tab" aria-selected="false">Criar conta</button>
+      </div>
+
+      <form id="modal-auth-form" class="auth-form" novalidate>
+        <div class="form-field" id="modal-name-field" hidden>
+          <label for="modal-name">Nome</label>
+          <input type="text" id="modal-name" name="name" autocomplete="name" placeholder="Seu nome">
+        </div>
+        <div class="form-field">
+          <label for="modal-email">Endereço de e-mail</label>
+          <input type="email" id="modal-email" name="email" required autocomplete="email" placeholder="voce@exemplo.com">
+        </div>
+        <div class="form-field">
+          <label for="modal-password">Senha</label>
+          <input type="password" id="modal-password" name="password" required minlength="6" autocomplete="current-password" placeholder="Mínimo 6 caracteres">
+        </div>
+        <p id="modal-auth-error" class="form-error" role="alert" aria-live="polite"></p>
+        <button type="submit" class="btn-primary-full" id="modal-submit-btn">Entrar</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Modal Nativo <dialog> de Impressão / Exportação PDF Editorial A4 -->
+  <dialog id="pdf-dialog" class="editorial-dialog no-print" aria-labelledby="pdf-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Diagramação Editorial A4</p>
+          <h2 id="pdf-dialog-title">Imprimir / Salvar em PDF</h2>
+        </div>
+        <button type="button" class="close-x" id="close-pdf-dialog" aria-label="Fechar janela">×</button>
+      </div>
+      <div class="pdf-options-list" id="pdf-options-list"></div>
+      <div class="dialog-footer-actions">
+        <button type="button" class="btn-outline" id="btn-download-printable">Baixar (.html) imprimível</button>
+        <button type="button" class="btn-primary-sm" id="btn-execute-print">Imprimir / Salvar PDF</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modo Púlpito em Tela Cheia -->
+  <div id="pulpit-overlay" class="pulpit-overlay no-print" hidden></div>
+
+  <!-- Documento Editorial A4 Exclusivo para @media print -->
+  <div id="print-document" class="print-only"></div>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/static/js/app.js?v=3.1"></script>
+</body>
+</html>

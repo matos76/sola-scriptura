@@ -1,0 +1,15 @@
+{
+  "name": "Study",
+  "type": "object",
+  "properties": {
+    "title": { "type": "string", "description": "Título do caderno de estudo bíblico" },
+    "passage": { "type": "string", "description": "Referência bíblica base (ex.: Efésios 2:1-10)" },
+    "theme": { "type": "string", "description": "Tema ou disciplina teológica" },
+    "blocks": {
+      "type": "array",
+      "description": "Seções exegéticas do caderno ({id, type, content})",
+      "items": { "type": "object" }
+    }
+  },
+  "required": ["title"]
+}

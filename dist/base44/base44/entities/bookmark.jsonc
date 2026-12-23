@@ -1,0 +1,12 @@
+{
+  "name": "Bookmark",
+  "type": "object",
+  "properties": {
+    "version_code": { "type": "string", "default": "ARC1911" },
+    "book_id": { "type": "integer", "description": "Número canônico do livro (1 a 66)" },
+    "chapter": { "type": "integer" },
+    "verse": { "type": "integer" },
+    "label": { "type": "string", "description": "Etiqueta ou nota curta opcional" }
+  },
+  "required": ["version_code", "book_id", "chapter", "verse"]
+}

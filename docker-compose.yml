@@ -1,0 +1,18 @@
+services:
+  sola-scriptura:
+    build: .
+    container_name: sola-scriptura
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - SOLA_ALLOW_EMBED=1
+      - SOLA_CORS_ORIGINS=*
+      # Altere em produção para suas credenciais de Curador:
+      - SOLA_ADMIN_EMAIL=${SOLA_ADMIN_EMAIL:-curador@solascriptura.local}
+      - SOLA_ADMIN_PASSWORD=${SOLA_ADMIN_PASSWORD:-Sola1517!}
+      # Opcional: ative o Gemini server-side se desejar
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

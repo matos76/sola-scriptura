@@ -1,0 +1,12 @@
+{
+  "name": "Citation",
+  "type": "object",
+  "properties": {
+    "author": { "type": "string", "description": "Autor (SOBRENOME, Nome)" },
+    "title": { "type": "string", "description": "Título da obra" },
+    "publisher": { "type": "string", "description": "Editora ou periódico" },
+    "city": { "type": "string", "description": "Cidade" },
+    "year": { "type": "string", "description": "Ano de publicação" }
+  },
+  "required": ["author", "title"]
+}

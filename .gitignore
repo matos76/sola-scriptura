@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.db-wal
+*.db-shm
+.env
+data/.session_secret
+.DS_Store
+dist/sola-scriptura-publicacao.zip

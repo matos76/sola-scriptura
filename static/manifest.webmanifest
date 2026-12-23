@@ -1,0 +1,19 @@
+{
+  "name": "Sola Scriptura — Estudos Bíblicos, Exegese & Homilética",
+  "short_name": "Sola Scriptura",
+  "description": "Plataforma gratuita de leitura bíblica, conexões canônicas, exegese interlinear, estudos, séries expositivas e modo púlpito offline.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBF9F5",
+  "theme_color": "#855228",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/static/assets/icon-sola.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

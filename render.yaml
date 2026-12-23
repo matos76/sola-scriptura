@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: sola-scriptura
+    runtime: docker
+    plan: free
+    envVars:
+      - key: SOLA_ALLOW_EMBED
+        value: "1"
+      - key: SOLA_CORS_ORIGINS
+        value: "*"
+      - key: SOLA_ADMIN_EMAIL
+        value: curador@solascriptura.local
+      - key: SOLA_ADMIN_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

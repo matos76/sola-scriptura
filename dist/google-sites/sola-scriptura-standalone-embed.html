@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="sepia">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sola Scriptura — Widget Editorial (Google Sites)</title>
+<style>
+  :root {
+    --bg: #fbf9f5; --surface: #ffffff; --elev: #f5f1e8; --ink: #1e1915; --sec: #52473c; --mut: #7b6f62;
+    --accent: #855228; --accent-soft: #f2e5d4; --border: #e5dccd;
+    --font-serif: Georgia, 'Times New Roman', serif; --font-sans: system-ui, -apple-system, sans-serif;
+  }
+  [data-theme="sepia"] {
+    --bg: #f4ecd8; --surface: #fbf6e9; --elev: #efe3c8; --ink: #2b2118; --sec: #5b4a38; --mut: #7b6852;
+    --accent: #7a461f; --accent-soft: #ead9be; --border: #dcccb0;
+  }
+  [data-theme="dark"] {
+    --bg: #14161a; --surface: #1c1f25; --elev: #242831; --ink: #f3efe8; --sec: #bbb4a8; --mut: #8e887d;
+    --accent: #d99b56; --accent-soft: rgba(217,155,86,0.16); --border: #303642;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.6; }
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-serif); font-weight: 700; font-size: 1.15rem; }
+  .mark { width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .btn { border: 1px solid var(--border); background: var(--elev); color: var(--sec); padding: 0.4rem 0.78rem; border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+  .btn.active, .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  main { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.3rem; margin-bottom: 1rem; }
+  h1, h2, h3 { font-family: var(--font-serif); margin-top: 0; }
+  .eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; margin: 0 0 0.25rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 0.75rem; }
+  th, td { border-bottom: 1px solid var(--border); text-align: left; padding: 0.55rem; vertical-align: top; }
+  th { font-size: 0.75rem; text-transform: uppercase; color: var(--accent); background: var(--elev); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.85rem; }
+  .step { border: 1px solid var(--border); border-radius: 12px; padding: 1rem; background: var(--elev); }
+  .check-item { display: flex; gap: 0.55rem; align-items: flex-start; border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem; background: var(--elev); cursor: pointer; }
+  .check-item.done { border-color: var(--accent); background: var(--accent-soft); }
+  textarea, input, select { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.7rem; background: var(--surface); color: var(--ink); font-family: inherit; }
+  .quote { border-left: 3px solid var(--accent); margin: 0.75rem 0; padding: 0.45rem 0.9rem; background: var(--elev); font-family: var(--font-serif); font-style: italic; }
+  .pulpit { position: fixed; inset: 0; z-index: 50; background: var(--bg); overflow-y: auto; padding: 1.5rem; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark">S</span> Sola Scriptura</div>
+    <nav class="tabs" id="navTabs">
+      <button class="btn active" data-tab="manual">Manual Expositivo</button>
+      <button class="btn" data-tab="sermon">Oficina &amp; Púlpito</button>
+      <button class="btn" data-tab="atlas">Atlas Bíblico</button>
+      <button class="btn" data-tab="citations">Citações ABNT/SBL</button>
+    </nav>
+    <div class="tabs">
+      <button class="btn" data-theme="light">Claro</button>
+      <button class="btn active" data-theme="sepia">Sépia</button>
+      <button class="btn" data-theme="dark">Noite</button>
+    </div>
+  </header>
+  <main id="app"></main>
+  <div id="pulpit" class="pulpit" hidden></div>
+
+<script>
+/**
+ * Manual de Pregação Expositiva — Conteúdo Editorial Original do Sola Scriptura.
+ * Roteiro completo em 7 etapas, quadro de gêneros literários, 11 elementos essenciais
+ * e 2 modelos expositivos completos (Jonas 1 e Rute 1) carregáveis na Oficina de Sermões.
+ */
+
+const EXPOSITORY_MANUAL = {
+  title: 'Manual de Pregação Expositiva',
+  subtitle: 'Da Perícope ao Púlpito: Método Histórico-Gramatical, Ideia Central, Ponte Cristocêntrica e Aplicação Pastoral',
+  intro:
+    'A pregação expositiva não é apenas um estilo retórico entre outros — é o compromisso teológico de submeter o púlpito ao sentido pretendido pelo autor inspirado em uma unidade bíblica específica. Quando o texto governa o assunto, as divisões e a aplicação da mensagem, a congregação ouve a voz de Deus nas Escrituras, e não apenas opiniões humanas ilustradas por versículos soltos.',
+
+  comparison: [
+    {
+      type: 'Pregação Expositiva',
+      textRole: 'O texto (uma perícope completa) determina o tema, a estrutura das divisões e a aplicação.',
+      strength: 'Fidelidade máxima à intenção original; alimenta a igreja com todo o conselho de Deus.',
+      caution: 'Exige disciplina exegética prévia para não virar uma aula fria sem aplicação pastoral.',
+    },
+    {
+      type: 'Pregação Textual',
+      textRole: 'Um versículo curto (1 a 3 versículos) fornece as divisões a partir de suas cláusulas principais.',
+      strength: 'Excelente para versículos-síntese e meditações breves com foco memorável.',
+      caution: 'Risco de perder o fluxo argumentativo maior do capítulo se não observar o contexto.',
+    },
+    {
+      type: 'Pregação Temática',
+      textRole: 'Um tema doutrinário ou pastoral orienta a escolha de diversos textos bíblicos correlatos.',
+      strength: 'Útil para séries sistemáticas ou respostas a crises específicas da comunidade.',
+      caution: 'Alto risco de usar versículos fora de contexto (texto-pretexto) se não houver rigor.',
+    },
+  ],
+
+  steps: [
+    {
+      num: '01',
+      title: 'Escolha da Perícope e Leitura Orante',
+      summary: 'Delimite uma unidade completa de pensamento — um parágrafo, um salmo, uma parábola ou uma cena narrativa — e leia o texto repetidamente em oração antes de consultar comentários.',
+      checklist: [
+        'Leia a passagem em voz alta pelo menos 3 vezes (se possível, compare duas traduções no Leitor Paralelo).',
+        'Leia o capítulo anterior e o posterior para perceber onde o argumento começa e termina.',
+        'Anote suas primeiras perguntas, palavras repetidas, contrastes e verbos de comando.',
+      ],
+      tip: 'Regra de ouro: nunca recorte meio argumento. Se Paulo começa uma frase com "Portanto", descubra primeiro o que veio antes.',
+    },
+    {
+      num: '02',
+      title: 'Contexto Histórico, Literário e Gênero',
+      summary: 'A Bíblia não fala no vácuo: cada livro foi escrito por um autor real, a leitores históricos concretos, usando um gênero literário específico que dita como o texto deve ser lido.',
+      checklist: [
+        'Identifique autor, destinatários originais, data aproximada e problema pastoral ou histórico tratado.',
+        'Reconheça o gênero literário (Narrativa, Poesia, Sabedoria, Profecia, Evangelho, Epístola ou Apocalíptica).',
+        'Verifique como a perícope contribui para o propósito geral do livro inteiro.',
+      ],
+      tip: 'Um provérbio expressa um princípio geral de sabedoria, não uma garantia mecânica; uma epístola argumenta logicamente; uma narrativa ensina mostrando ações e consequências.',
+    },
+    {
+      num: '03',
+      title: 'Exegese Histórico-Gramatical e Palavras-Chave',
+      summary: 'Investigue a estrutura gramatical e o significado das palavras no seu uso bíblico real, observando conectivos lógicos e referências cruzadas.',
+      checklist: [
+        'Mapeie conectivos estruturais: "porque" (causa), "portanto" (conclusão), "mas" (contraste), "para que" (finalidade).',
+        'Consulte os termos-chave no Léxico Hebraico e Grego para evitar anacronismos semânticos.',
+        'Compare Escritura com Escritura usando as referências cruzadas integradas no Leitor.',
+      ],
+      tip: 'O significado de uma palavra é sempre definido pelo contexto da frase — nunca despeje todos os sentidos do dicionário em um único versículo.',
+    },
+    {
+      num: '04',
+      title: 'Formulação da Ideia Central (Proposição)',
+      summary: 'Todo sermão expositivo precisa de uma espinha dorsal clara. Se você não consegue resumir a mensagem da perícope em uma única frase direta, o sermão ainda não está pronto.',
+      checklist: [
+        'Responda à pergunta do Assunto: "Sobre o que exatamente o autor bíblico está falando aqui?"',
+        'Responda à pergunta do Complemento: "O que o texto afirma que devemos crer ou fazer a respeito desse assunto?"',
+        'Una Assunto + Complemento em uma proposição curta, memorável e em linguagem contemporânea.',
+      ],
+      tip: 'Exemplo (Efésios 2:1-10): Assunto = como Deus salva pecadores mortos; Complemento = exclusivamente pela graça mediante a fé para andarmos em boas obras.',
+    },
+    {
+      num: '05',
+      title: 'A Ponte Cristocêntrica (Teologia Bíblica)',
+      summary: 'Em Lucas 24:27, Jesus ensinou que toda a Escritura testemunha dEle. Pregar fielmente exige conectar a perícope ao centro redentor do Evangelho — sem forçar alegorias arbitrárias.',
+      checklist: [
+        'Verifique como o texto se relaciona com Cristo: promessa e cumprimento, tipologia legítima (ex.: sacrifício, rei, resgatador), contraste ou necessidade humana suprida na cruz.',
+        'Evite moralismo vazio ("seja corajoso como Davi"): mostre como Deus age graciosamente em favor de pecadores.',
+        'Mantenha o equilíbrio entre o Indicativo da Graça (o que Deus fez em Cristo) e o Imperativo Ético (como vivemos em resposta).',
+      ],
+      tip: 'Pergunte sempre: "Por que este texto exige a cruz e a ressurreição de Jesus para fazer pleno sentido na história da salvação?"',
+    },
+    {
+      num: '06',
+      title: 'Estruturação Orgânica do Esboço Homilético',
+      summary: 'As divisões principais do sermão devem nascer dos movimentos naturais da própria perícope, com introdução envolvente, explicação clara, ilustrações sob medida e conclusão incisiva.',
+      checklist: [
+        'Introdução: desperte a necessidade real do ouvinte, situe a passagem e apresente a Ideia Central.',
+        'Corpo (2 a 4 divisões): cada ponto cita os versículos correspondentes, explica o texto, ilustra com sobriedade e aplica à vida real.',
+        'Conclusão: recapitule a verdade central, não introduza temas novos e termine com um chamado claro à fé e à obediência.',
+      ],
+      tip: 'Uma boa ilustração é uma janela que deixa entrar luz no texto — nunca uma pintura que distrai o ouvinte da janela.',
+    },
+    {
+      num: '07',
+      title: 'Aplicação Contextual e Entrega no Púlpito',
+      summary: 'Explicar o passado sem alcançar o presente é palestra; aplicar o presente sem ancorar no texto é autoajuda. A pregação expositiva une a autoridade do texto antigo à urgência do coração humano hoje.',
+      checklist: [
+        'Aplique a diferentes perfis da congregação: o crente cansado, o acomodado, o enlutado, famílias e quem ainda não crê em Cristo.',
+        'Revise o esboço no Modo Púlpito com cronômetro e leia em voz alta para ajustar o ritmo.',
+        'Suba ao púlpito em humildade, calor pastoral e plena dependência da ação convincente do Espírito Santo.',
+      ],
+      tip: 'Troque aplicações genéricas ("precisamos amar mais") por passos concretos ("perdoe aquela pessoa esta semana e ore por ela pelo nome").',
+    },
+  ],
+
+  genres: [
+    {
+      genre: 'Narrativa Histórica (Gn–Et, Atos)',
+      focus: 'Deus é o protagonista oculto ou explícito; acompanhe cenário, conflito, clímax e resolução.',
+      pitfall: 'Transformar personagens falhos em modelos morais perfeitos ou alegorizar detalhes geográficos.',
+    },
+    {
+      genre: 'Poesia e Salmos (Sl, Lm)',
+      focus: 'Observe o paralelismo hebraico (sinonímico, antitético, sintético), metáforas e o movimento emocional da oração.',
+      pitfall: 'Interpretar linguagem poética de modo rigidamente literalista ou ignorar o gênero (lamento, louvor, realeza).',
+    },
+    {
+      genre: 'Literatura Sapiencial (Pv, Jó, Ec)',
+      focus: 'Princípios de temor do Senhor para viver com discernimento em um mundo caído.',
+      pitfall: 'Tratar provérbios gerais como promessas absolutas sem exceção.',
+    },
+    {
+      genre: 'Profecia (Is–Ml)',
+      focus: 'Entenda a mensagem ao Israel histórico (chamado à aliança, juízo e restauração) e seu cumprimento messiânico.',
+      pitfall: 'Ignorar o contexto histórico imediato do profeta pulando direto para especulações modernas.',
+    },
+    {
+      genre: 'Evangelhos (Mt–Jo)',
+      focus: 'Cada evangelista organiza ensinos e milagres com propósito teológico específico para revelar quem Jesus é.',
+      pitfall: 'Reduzir milagres e parábolas a meras dicas de autoajuda desconectadas do Reino de Deus.',
+    },
+    {
+      genre: 'Epístolas (Rm–Jd)',
+      focus: 'Siga o raciocínio lógico parágrafo por parágrafo: fundamento doutrinário (indicativo) gera prática cristã (imperativo).',
+      pitfall: 'Pregar os mandamentos éticos sem fundamentá-los antes na graça do Evangelho.',
+    },
+  ],
+
+  elevenElements: [
+    { id: 1, title: 'Oração e Dependência Espiritual', desc: 'Preparo do coração do pregador antes e durante o estudo da passagem.' },
+    { id: 2, title: 'Leitura Pública Clara e Reverente', desc: 'A leitura do texto bíblico já é parte central do ministério da Palavra.' },
+    { id: 3, title: 'Delimitação Fiel da Perícope', desc: 'Respeito à unidade literária completa em vez de frases isoladas.' },
+    { id: 4, title: 'Contexto Histórico-Literário', desc: 'Situação original do autor e dos leitores iluminando o sentido da passagem.' },
+    { id: 5, title: 'Precisão Exegética (Gramática e Léxico)', desc: 'Fidelidade às palavras-chave, tempos verbais e conexões lógicas.' },
+    { id: 6, title: 'Ideia Central Única (Proposição)', desc: 'Uma frase clara que sintetiza o coração do texto e guia todo o sermão.' },
+    { id: 7, title: 'Divisões Orgânicas Nascidas do Texto', desc: 'Pontos principais que espelham a estrutura real da passagem.' },
+    { id: 8, title: 'Ponte Cristocêntrica Legítima', desc: 'Conexão orgânica com a pessoa e a obra redentora de Jesus Cristo.' },
+    { id: 9, title: 'Ilustrações Sob Medida', desc: 'Imagens cotidianas ou históricas que esclarecem o texto sem ofuscá-lo.' },
+    { id: 10, title: 'Aplicação Prática e Contextual', desc: 'Desdobramentos concretos para mente, afetos, família e igreja hoje.' },
+    { id: 11, title: 'Conclusão e Apelo Pastoral', desc: 'Encerramento firme que chama ouvintes ao arrependimento, fé e obediência.' },
+  ],
+
+  sampleSermons: [
+    {
+      key: 'jonas-1',
+      badge: 'Exemplo 01 · Narrativa do AT',
+      title: 'A Graça Soberana que Persegue o Profeta Fugitivo',
+      passage: 'Jonas 1:1-17',
+      jump: { book_id: 32, chapter: 1, verse: 1 },
+      theme: 'Soberania, Missão e Misericórdia de Deus',
+      style: 'Expositivo',
+      audience: 'Igreja Local — Culto Dominical',
+      proposition: 'Mesmo quando fugimos da vontade de Deus, Sua soberania amorosa intercepta nossa rebeldia com tempestades redentoras para revelar Sua misericórdia às nações e nos conduzir ao arrependimento.',
+      exegetical_basis:
+        'Narrativa profética estruturada em contraste dramático: (1) vv. 1–3 o chamado soberano ("Levanta-te, vai a Nínive") contrastado com a descida progressiva de Jonas (desceu a Jope, desceu ao navio, desceu ao porão); (2) vv. 4–12 o Senhor lança um grande vento e os marinheiros pagãos temem a Deus mais que o profeta israelita; (3) vv. 13–17 o sacrifício substitutivo no mar acalma a ira e gera adoração gentílica, culminando no grande peixe preparado por Deus. Ponte cristocêntrica direta: em Mateus 12:39–41, Jesus apresenta a si mesmo como o "maior que Jonas", que desceu voluntariamente às profundezas da morte para acalmar a tempestade da ira divina em nosso lugar.',
+      sections: [
+        {
+          id: 's-1',
+          heading: 'Introdução — A Ilusão de Fugir da Presença de Deus (vv. 1–3)',
+          guidance: 'Apresente o contraste entre a clareza da ordem divina e a tentativa insensata de fugir rumo a Társis.',
+          content:
+            'Todos nós conhecemos a tentação de obedecer a Deus apenas quando Sua vontade coincide com nossas preferências. Jonas não fugiu por falta de clareza — ele entendeu perfeitamente o chamado para pregar em Nínive, capital da temida Assíria, e decidiu comprar passagem para o extremo oposto. O texto repete o verbo "descer": quem foge de Deus sempre paga a passagem, mas nunca chega ao destino prometido pelo pecado.',
+        },
+        {
+          id: 's-2',
+          heading: 'I. A Tempestade como Instrumento de Graça (vv. 4–10)',
+          guidance: 'Mostre que o vento não é acaso nem fúria cega, mas disciplina soberana de um Pai que não abandona seus filhos.',
+          content:
+            'O versículo 4 muda o sujeito da frase: "Mas o Senhor mandou ao mar um grande vento". A mesma mão que chamou Jonas agora bloqueia sua fuga. Observe a ironia teológica: enquanto os marinheiros pagãos oram desesperados, o profeta do Deus vivo dorme no fundo do porão. Muitas tempestades que enfrentamos não são sinal de abandono, mas a misericórdia severa de Deus nos impedindo de destruir a própria vida longe dEle.',
+        },
+        {
+          id: 's-3',
+          heading: 'II. O Poder Missionário que Alcança os Distantes (vv. 11–16)',
+          guidance: 'Destaque a conversão e os votos dos marinheiros quando o mar se acalma.',
+          content:
+            'Apesar da resistência do profeta, Deus usa até mesmo a confissão relutante de Jonas para revelar Seu nome aos marinheiros gentios. Quando Jonas é lançado ao mar e a fúria das águas cessa imediatamente, aqueles homens "temeram ao Senhor em extremo", ofereceram sacrifícios e fizeram votos (v. 16). A missão de Deus jamais é frustrada pela fraqueza humana.',
+        },
+        {
+          id: 's-4',
+          heading: 'III. Do Peixe Preparado ao Maior que Jonas (v. 17; Mt 12:40)',
+          guidance: 'Construa a ponte cristocêntrica legítima ligando o livramento de Jonas à obra redentora de Cristo.',
+          content:
+            'O grande peixe não foi punição final, mas o resgate inesperado preparado pelo Senhor para preservar Jonas três dias e três noites. Séculos depois, Jesus citou exatamente este episódio: Jonas foi lançado ao mar por causa do próprio pecado; Jesus, o Maior que Jonas, entregou-se voluntariamente às águas da morte por causa dos nossos pecados, para que toda tempestade de condenação fosse acalmada para sempre.',
+        },
+        {
+          id: 's-5',
+          heading: 'Conclusão & Aplicação Contextual',
+          guidance: 'Chame os ouvintes a abandonar "Társis" e confiar na misericórdia de Cristo.',
+          content:
+            'Qual tem sido a sua "Társis" hoje — aquela área em que você sabe exatamente o que Deus pediu, mas continua adiando? Não espere a tempestade se intensificar para dobrar os joelhos. Volte-se hoje para Cristo, o Salvador que enfrentou o juízo em seu lugar, e disponibilize sua vida com compaixão para anunciar a graça de Deus até aos que parecem mais distantes.',
+        },
+      ],
+    },
+    {
+      key: 'rute-1',
+      badge: 'Exemplo 02 · Narrativa do AT',
+      title: 'Fidelidade na Crise: A Providência Oculta de Deus',
+      passage: 'Rute 1:1-22',
+      jump: { book_id: 8, chapter: 1, verse: 1 },
+      theme: 'Providência Divina, Aliança e Redenção',
+      style: 'Expositivo',
+      audience: 'Igreja Local — Culto / Estudo Expositivo',
+      proposition: 'Nos dias mais sombrios de luto e escassez, Deus tece silenciosamente Sua providência redentora por meio da lealdade pactual, trazendo esperança e pão à casa vazia.',
+      exegetical_basis:
+        'Abertura dramática situada "nos dias em que julgavam os juízes" (tempo de crise espiritual e fome em Belém, "Casa do Pão"). Estrutura em 3 cenas: (1) vv. 1–5 a partida para Moabe e a tragédia tripla (morte de Elimeleque, Malom e Quiliom); (2) vv. 6–18 a notícia de que o Senhor visitou Seu povo dando-lhe pão e o voto histórico de lealdade (chesed) de Rute a Noemi e ao Deus de Israel; (3) vv. 19–22 o retorno amargo ("Chamem-me Mara") exatamente "no princípio da sega das cevadas" — pista literária da providência divina que culminará no resgatador Boaz e na linhagem do Messias (Mt 1:5).',
+      sections: [
+        {
+          id: 's-1',
+          heading: 'Introdução — Quando Falta Pão na Casa do Pão (vv. 1–5)',
+          guidance: 'Mostre o peso realista da dor e do luto sem respostas superficiais.',
+          content:
+            'O livro de Rute começa com ironia dolorosa: há fome em Belém, cujo nome significa literalmente "Casa do Pão". Em busca de sobrevivência, uma família parte para Moabe por um tempo breve, mas dez anos depois restam apenas três sepulturas e três viúvas desamparadas. A Escritura nunca mascara a dureza da dor humana.',
+        },
+        {
+          id: 's-2',
+          heading: 'I. A Visita Silenciosa de Deus e o Chamado ao Retorno (vv. 6–14)',
+          guidance: 'Destaque como a graça de Deus inicia o retorno ao ouvir que o Senhor visitou Seu povo.',
+          content:
+            'A primeira centelha de esperança nasce no versículo 6: "o Senhor tinha visitado o seu povo, dando-lhe pão". Mesmo quando Noemi só consegue enxergar a mão pesada da aflição, Deus já está operando restauração em Belém. A fé começa quando ouvimos a notícia da graça divina e decidimos dar o passo de volta para a terra da promessa.',
+        },
+        {
+          id: 's-3',
+          heading: 'II. O Amor Leal que Rompe Fronteiras (vv. 15–18)',
+          guidance: 'Exponha a beleza da confissão de fé e lealdade (chesed) de Rute.',
+          content:
+            'Enquanto Orfa retorna aos seus deuses, a moabita Rute pronuncia uma das declarações de aliança mais belas de toda a Bíblia: "O teu povo é o meu povo, o teu Deus é o meu Deus" (v. 16). Aqui vemos a graça soberana vencendo barreiras étnicas e históricas: uma estrangeira abraça o Deus de Israel com amor sacrificial antes mesmo de ver qualquer benefício material.',
+        },
+        {
+          id: 's-4',
+          heading: 'III. De Mara à Colheita: A Semente do Redentor (vv. 19–22)',
+          guidance: 'Conecte o final do capítulo ("no princípio da sega") ao Redentor Boaz e a Jesus Cristo.',
+          content:
+            'Noemi chega a Belém dizendo: "Cheia parti, porém vazia o Senhor me fez tornar; chamai-me Mara (Amargura)". Ela não percebia duas provas vivas da graça ao seu lado: a fidelidade de Rute e o detalhe final do versículo 22 — chegaram exatamente no início da colheita! Deus estava conduzindo aquela viúva estrangeira até o resgatador Boaz, preparando a linhagem de Davi e de Jesus Cristo, nosso verdadeiro Redentor que transformou nossa amargura em plenitude.',
+        },
+        {
+          id: 's-5',
+          heading: 'Conclusão & Aplicação Contextual',
+          guidance: 'Conforte quem atravessa vales de dor e encoraje a lealdade mútua na igreja.',
+          content:
+            'Se hoje você sente que voltou de mãos vazias, não julgue o fim da história pelo capítulo 1. Deus está tecendo Sua providência mesmo nos detalhes que você ainda não compreende. Confie em Cristo, o Pão Vivo nascido em Belém, e seja nesta semana um instrumento de amor leal (chesed) ao lado de alguém que atravessa o luto ou a solidão.',
+        },
+      ],
+    },
+  ],
+};
+
+/**
+ * Dados públicos de Geografia Bíblica (Atlas) e Modelos Homiléticos do Sola Scriptura.
+ */
+
+const SERMON_TEMPLATES = {
+  Expositivo: {
+    badge: 'Fidelidade à Perícope',
+    description: 'O conteúdo, a forma literária e a intenção original da perícope governam as divisões, a ideia central e a aplicação.',
+    sections: [
+      { heading: 'Introdução (Contexto, Tensão & Ideia Central)', guidance: 'Situe a perícope e apresente a ideia central em uma frase.' },
+      { heading: 'I. Primeira Divisão do Texto', guidance: 'Exponha o primeiro movimento histórico-gramatical e sua aplicação.' },
+      { heading: 'II. Segunda Divisão do Texto', guidance: 'Desenvolva o argumento central conectando-o à obra redentora de Cristo.' },
+      { heading: 'III. Terceira Divisão do Texto', guidance: 'Exponha o clímax da passagem e suas implicações éticas.' },
+      { heading: 'Conclusão & Aplicação Contextual', guidance: 'Recapitule a ideia central com apelo pastoral concreto.' },
+    ],
+  },
+  Temático: {
+    badge: 'Síntese Doutrinária',
+    description: 'Explora um tema bíblico central iluminado por passagens-chave em harmonia canônica.',
+    sections: [
+      { heading: 'Introdução ao Tema Teológico', guidance: 'Apresente a relevância bíblica e pastoral do assunto.' },
+      { heading: 'I. Fundamento no Antigo Testamento', guidance: 'Mostre a origem do tema na revelação progressiva.' },
+      { heading: 'II. Cumprimento em Cristo e nos Apóstolos', guidance: 'Exponha a plenitude do tema no Novo Testamento.' },
+      { heading: 'III. Vivência na Comunidade Cristã', guidance: 'Traduza a doutrina em prática cotidiana.' },
+      { heading: 'Conclusão & Chamada à Fé', guidance: 'Sintetize os pontos e encerre com exortação.' },
+    ],
+  },
+  Textual: {
+    badge: 'Foco em 1 a 3 Versículos',
+    description: 'As próprias cláusulas e palavras-chave de um versículo curto formam as divisões principais.',
+    sections: [
+      { heading: 'Introdução & Leitura do Texto', guidance: 'Situe o versículo no contexto imediato.' },
+      { heading: 'I. Primeira Cláusula do Texto', guidance: 'Analise os termos originais e o sentido imediato.' },
+      { heading: 'II. Segunda Cláusula do Texto', guidance: 'Desenvolva a relação lógica com a cláusula anterior.' },
+      { heading: 'III. Terceira Cláusula / Consequência', guidance: 'Mostre o desdobramento espiritual da declaração.' },
+      { heading: 'Conclusão & Aplicação', guidance: 'Reafirme o versículo e aplique à vida do ouvinte.' },
+    ],
+  },
+  Narrativo: {
+    badge: 'Arco Histórico-Redentor',
+    description: 'Respeita o movimento dramático da narrativa bíblica (cenário, conflito, clímax e resolução) apontando para Deus.',
+    sections: [
+      { heading: 'Cenário & Personagens', guidance: 'Descreva o contexto histórico e geográfico da cena.' },
+      { heading: 'A Tensão / Conflito', guidance: 'Mostre o dilema humano ou espiritual da narrativa.' },
+      { heading: 'A Intervenção de Deus (Clímax)', guidance: 'Destaque a ação graciosa de Deus na história.' },
+      { heading: 'Espelho para os Ouvintes & Conclusão', guidance: 'Conecte a narrativa ao Evangelho e à jornada cristã.' },
+    ],
+  },
+  Apologético: {
+    badge: 'Defesa da Fé & Cosmovisão',
+    description: 'Responde a questões culturais e filosóficas à luz das Escrituras com rigor lógico e mansidão cristã.',
+    sections: [
+      { heading: 'Introdução & A Pergunta Contemporânea', guidance: 'Formule com honestidade o dilema cultural.' },
+      { heading: 'I. O Diagnóstico Bíblico da Realidade', guidance: 'Exponha a cosmovisão das Escrituras sobre o tema.' },
+      { heading: 'II. Resposta Exegética e Histórica', guidance: 'Apresente evidências textuais e teológicas.' },
+      { heading: 'III. A Suficiência de Cristo & Conclusão', guidance: 'Mostre como o Evangelho responde à mente e ao coração.' },
+    ],
+  },
+};
+
+const ATLAS_ERAS = {
+  jesus: {
+    title: 'Israel nos Tempos de Jesus',
+    period: 'c. 4 a.C. – 33 d.C.',
+    zoom: 8,
+    routeCoords: [
+      [31.7054, 35.2024],
+      [31.7781, 35.2353],
+      [32.2094, 35.2853],
+      [32.7022, 35.2975],
+      [32.8803, 35.5753],
+    ],
+    locations: [
+      {
+        id: 'jerusalem',
+        name: 'Jerusalém',
+        modernLocation: 'Jerusalém',
+        region: 'Judeia',
+        lat: 31.7781,
+        lng: 35.2353,
+        refs: 'Mt 21–28; Lc 24; Jo 19–20; At 1–2',
+        jump: { book_id: 43, chapter: 19, verse: 17 },
+        relief: 'Planalto montanhoso da Judeia (~750 m), cercado pelos vales do Cedrom e de Hinom.',
+        summary: 'Centro espiritual de Israel, sede do Templo, do Getsêmani, do Gólgota e do Túmulo Vazio. Palco da morte expiatória, ressurreição de Cristo e Pentecostes.',
+      },
+      {
+        id: 'capernaum',
+        name: 'Cafarnaum',
+        modernLocation: 'Kfar Nahum (Mar da Galileia)',
+        region: 'Galileia',
+        lat: 32.8803,
+        lng: 35.5753,
+        refs: 'Mt 4:13; Mc 2:1-12; Jo 6:59',
+        jump: { book_id: 40, chapter: 4, verse: 13 },
+        relief: 'Planície costeira abaixo do nível do mar (-208 m) na margem noroeste do Mar da Galileia.',
+        summary: 'Base do ministério galileu de Jesus ("sua própria cidade"), local da sinagoga do discurso do Pão da Vida e da casa de Pedro.',
+      },
+      {
+        id: 'nazareth',
+        name: 'Nazaré',
+        modernLocation: 'Nazaré (Baixa Galileia)',
+        region: 'Galileia',
+        lat: 32.7022,
+        lng: 35.2975,
+        refs: 'Lc 1:26; 2:39-51; 4:16-30',
+        jump: { book_id: 42, chapter: 4, verse: 16 },
+        relief: 'Bacia elevada nas colinas da Baixa Galileia, próxima ao Vale de Jezreel.',
+        summary: 'Cidade da anunciação a Maria e onde Jesus cresceu em sabedoria e graça, inaugurando publicamente Seu ministério messiânico a partir de Isaías 61.',
+      },
+      {
+        id: 'sychar',
+        name: 'Sicar (Poço de Jacó)',
+        modernLocation: 'Askar / Tel Balata (Samaria)',
+        region: 'Samaria',
+        lat: 32.2094,
+        lng: 35.2853,
+        refs: 'Jo 4:4-42; Gn 33:19',
+        jump: { book_id: 43, chapter: 4, verse: 5 },
+        relief: 'Vale estratégico entre os montes Gerizim e Ebal, no coração de Samaria.',
+        summary: 'Local do encontro de Jesus com a mulher samaritana junto ao Poço de Jacó, revelando a adoração em espírito e verdade.',
+      },
+      {
+        id: 'bethlehem',
+        name: 'Belém da Judeia',
+        modernLocation: 'Belém (c. 9 km ao sul de Jerusalém)',
+        region: 'Judeia',
+        lat: 31.7054,
+        lng: 35.2024,
+        refs: 'Mq 5:2; Mt 2:1-6; Lc 2:4-20',
+        jump: { book_id: 42, chapter: 2, verse: 4 },
+        relief: 'Colinas calcárias da Judeia (775 m), cercadas por campos de pastoreio.',
+        summary: 'Cidade ancestral do rei Davi e local do nascimento do Messias em cumprimento da profecia de Miqueias 5:2.',
+      },
+    ],
+  },
+  paul: {
+    title: 'Viagens Missionárias de Paulo',
+    period: 'c. 46 – 62 d.C.',
+    zoom: 5,
+    routeCoords: [
+      [36.2021, 36.1606],
+      [37.9395, 27.3417],
+      [41.0131, 24.2869],
+      [37.9838, 23.7275],
+      [41.9028, 12.4964],
+    ],
+    locations: [
+      {
+        id: 'antioch',
+        name: 'Antioquia da Síria',
+        modernLocation: 'Antáquia (Turquia)',
+        region: 'Síria Romana',
+        lat: 36.2021,
+        lng: 36.1606,
+        refs: 'At 11:19-26; 13:1-3; Gl 2:11',
+        jump: { book_id: 44, chapter: 11, verse: 26 },
+        relief: 'Vale fértil do rio Orontes, próximo ao Mediterrâneo.',
+        summary: 'Igreja enviadora de Paulo e Barnabé; ali os discípulos foram pela primeira vez chamados cristãos.',
+      },
+      {
+        id: 'ephesus',
+        name: 'Éfeso',
+        modernLocation: 'Selçuk (Costa Egeia da Turquia)',
+        region: 'Província da Ásia',
+        lat: 37.9395,
+        lng: 27.3417,
+        refs: 'At 19:1-41; Ef 1:1; Ap 2:1',
+        jump: { book_id: 49, chapter: 2, verse: 8 },
+        relief: 'Porto comercial estratégico na foz do rio Caístro.',
+        summary: 'Onde Paulo ministrou por cerca de três anos na escola de Tirano; destinatária da Epístola aos Efésios.',
+      },
+      {
+        id: 'philippi',
+        name: 'Filipos',
+        modernLocation: 'Kavala / Filippi (Grécia)',
+        region: 'Macedônia',
+        lat: 41.0131,
+        lng: 24.2869,
+        refs: 'At 16:12-40; Fp 1:1-5',
+        jump: { book_id: 50, chapter: 4, verse: 6 },
+        relief: 'Planície fértil atravessada pela Via Egnácia, colônia militar romana.',
+        summary: 'Primeira comunidade cristã fundada em solo europeu, a partir da conversão de Lídia e da família do carcereiro.',
+      },
+      {
+        id: 'athens',
+        name: 'Atenas (Areópago)',
+        modernLocation: 'Atenas (Grécia)',
+        region: 'Acaia',
+        lat: 37.9722,
+        lng: 23.7233,
+        refs: 'At 17:16-34; 1 Ts 3:1',
+        jump: { book_id: 44, chapter: 17, verse: 22 },
+        relief: 'Colinas rochosas da Acrópole e do Areópago na Ática.',
+        summary: 'Centro intelectual da filosofia estoica e epicureia, onde Paulo anunciou o Deus Criador e a ressurreição de Cristo.',
+      },
+      {
+        id: 'rome',
+        name: 'Roma',
+        modernLocation: 'Roma (Itália)',
+        region: 'Itália Imperial',
+        lat: 41.9028,
+        lng: 12.4964,
+        refs: 'At 28:14-31; Rm 1:7; Fp 1:12-14',
+        jump: { book_id: 45, chapter: 8, verse: 1 },
+        relief: 'Sete colinas às margens do rio Tibre, coração do Império.',
+        summary: 'Destino final registrado em Atos, onde Paulo pregou o Reino de Deus sem impedimento e escreveu as Epístolas da Prisão.',
+      },
+    ],
+  },
+  exodus: {
+    title: 'Êxodo & Peregrinação no Sinai',
+    period: 'c. 1446 – 1406 a.C.',
+    zoom: 6,
+    routeCoords: [
+      [30.7865, 31.8322],
+      [28.5392, 33.9750],
+      [30.6481, 34.4219],
+      [31.7667, 35.7250],
+    ],
+    locations: [
+      {
+        id: 'goshen',
+        name: 'Terra de Gósen (Ramessés)',
+        modernLocation: 'Delta Oriental do Nilo (Egito)',
+        region: 'Baixo Egito',
+        lat: 30.7865,
+        lng: 31.8322,
+        refs: 'Gn 47:6; Êx 12:37',
+        jump: { book_id: 2, chapter: 12, verse: 37 },
+        relief: 'Planície aluvial fértil no Delta do Nilo.',
+        summary: 'Região onde Israel habitou no Egito e ponto de partida da Páscoa sob a liderança de Moisés.',
+      },
+      {
+        id: 'sinai',
+        name: 'Monte Sinai (Horebe)',
+        modernLocation: 'Jebel Musa (Península do Sinai)',
+        region: 'Deserto do Sinai',
+        lat: 28.5392,
+        lng: 33.9750,
+        refs: 'Êx 3:1; 19:1-25; 20:1-17',
+        jump: { book_id: 2, chapter: 20, verse: 1 },
+        relief: 'Maciço granítico árido no sul da península do Sinai (2.285 m).',
+        summary: 'Local da sarça ardente, da entrega dos Dez Mandamentos, da ratificação da Aliança e do Tabernáculo.',
+      },
+      {
+        id: 'kadesh',
+        name: 'Cades-Barneia',
+        modernLocation: 'Ain el-Qudeirat (Neguebe / Sinai)',
+        region: 'Deserto de Parã',
+        lat: 30.6481,
+        lng: 34.4219,
+        refs: 'Nm 13:26; 20:1; Dt 1:19',
+        jump: { book_id: 4, chapter: 13, verse: 26 },
+        relief: 'Oásis estratégico na fronteira sul de Canaã.',
+        summary: 'De onde Moisés enviou os doze espias para reconhecer a Terra Prometida.',
+      },
+      {
+        id: 'nebo',
+        name: 'Monte Nebo',
+        modernLocation: 'Siyagha (Jordânia)',
+        region: 'Transjordânia / Moabe',
+        lat: 31.7667,
+        lng: 35.7250,
+        refs: 'Dt 34:1-8',
+        jump: { book_id: 5, chapter: 34, verse: 1 },
+        relief: 'Crista montanhosa a leste do Mar Morto (~817 m) com vista de Canaã.',
+        summary: 'Onde Moisés contemplou toda a Terra Prometida antes de entregar a liderança a Josué.',
+      },
+    ],
+  },
+  patriarchs: {
+    title: 'Crescente Fértil & Mundo Patriarcal',
+    period: 'c. 2100 – 1800 a.C.',
+    zoom: 5,
+    routeCoords: [
+      [30.9628, 46.1031],
+      [36.8644, 39.0315],
+      [32.2136, 35.2819],
+      [31.2457, 34.8407],
+    ],
+    locations: [
+      {
+        id: 'ur',
+        name: 'Ur dos Caldeus',
+        modernLocation: 'Tell el-Muqayyar (Sul do Iraque)',
+        region: 'Baixa Mesopotâmia',
+        lat: 30.9628,
+        lng: 46.1031,
+        refs: 'Gn 11:28-31; At 7:2',
+        jump: { book_id: 1, chapter: 11, verse: 31 },
+        relief: 'Planície aluvial próxima ao antigo curso do rio Eufrates.',
+        summary: 'Centro urbano sumério de onde Deus chamou Abrão para peregrinar pela fé rumo à terra prometida.',
+      },
+      {
+        id: 'haran',
+        name: 'Harã (Padã-Arã)',
+        modernLocation: 'Harran (Sudeste da Turquia)',
+        region: 'Alta Mesopotâmia',
+        lat: 36.8644,
+        lng: 39.0315,
+        refs: 'Gn 12:1-4; 27:43',
+        jump: { book_id: 1, chapter: 12, verse: 1 },
+        relief: 'Planície atravessada pelo rio Balikh, encruzilhada de caravanas.',
+        summary: 'De onde Abraão partiu aos 75 anos obedecendo ao chamado da Aliança (Gênesis 12:1–3).',
+      },
+      {
+        id: 'shechem',
+        name: 'Siquém',
+        modernLocation: 'Tel Balata (Canaã Central)',
+        region: 'Canaã Central',
+        lat: 32.2136,
+        lng: 35.2819,
+        refs: 'Gn 12:6-7; Js 24:1',
+        jump: { book_id: 1, chapter: 12, verse: 6 },
+        relief: 'Passagem natural no centro montanhoso de Canaã.',
+        summary: 'Primeiro lugar em Canaã onde Deus confirmou a promessa da terra a Abraão e onde o patriarca ergueu um altar.',
+      },
+      {
+        id: 'beersheba',
+        name: 'Berseba',
+        modernLocation: 'Tel Be’er Sheva (Neguebe)',
+        region: 'Neguebe',
+        lat: 31.2457,
+        lng: 34.8407,
+        refs: 'Gn 21:31; 46:1',
+        jump: { book_id: 1, chapter: 21, verse: 31 },
+        relief: 'Região semiárida no limite sul de Canaã.',
+        summary: 'Poço do juramento de Abraão e Isaque e local onde Jacó ofereceu sacrifícios antes de descer ao Egito.',
+      },
+    ],
+  },
+};
+
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const toRad = (d) => (d * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+}
+
+
+let currentTab = 'manual';
+let currentEra = 'jesus';
+let selectedLoc = 'jerusalem';
+let citFormat = 'ABNT';
+let checkedIds = new Set(JSON.parse(localStorage.getItem('sola_embed_checks') || '[]'));
+let citations = [
+  { author: 'BERKHOF, Louis', title: 'Teologia Sistemática', publisher: 'Cultura Cristã', city: 'São Paulo', year: '2012' },
+  { author: 'CARDOSO, Dario', title: 'A Forma da Pregação Expositiva', publisher: 'Fides Reformata', city: 'São Paulo', year: '2018' }
+];
+let activeSermon = JSON.parse(JSON.stringify(EXPOSITORY_MANUAL.sampleSermons[0]));
+let timerSec = 0, timerInt = null;
+
+function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function render() {
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === currentTab));
+  const root = document.getElementById('app');
+  if (currentTab === 'manual') {
+    const m = EXPOSITORY_MANUAL;
+    root.innerHTML = `
+      <section class="card">
+        <p class="eyebrow">Formação Ministerial · Método Histórico-Gramatical</p>
+        <h1>${esc(m.title)}</h1>
+        <p>${esc(m.intro)}</p>
+        <table><thead><tr><th>Estilo</th><th>Papel do Texto</th><th>Ponto Forte</th></tr></thead><tbody>
+          ${m.comparison.map(r => `<tr><td><strong>${esc(r.type)}</strong></td><td>${esc(r.textRole)}</td><td>${esc(r.strength)}</td></tr>`).join('')}
+        </tbody></table>
+      </section>
+      <section class="card">
+        <p class="eyebrow">Roteiro Prático</p>
+        <h2>Os 7 Passos da Preparação Expositiva</h2>
+        <div class="grid">
+          ${m.steps.map(s => `<div class="step"><p class="eyebrow">Passo ${esc(s.num)}</p><h3>${esc(s.title)}</h3><p style="font-size:0.88rem;">${esc(s.summary)}</p><p style="font-size:0.82rem;color:var(--sec);"><em>${esc(s.tip)}</em></p></div>`).join('')}
+        </div>
+      </section>
+      <section class="card">
+        <p class="eyebrow">Verificação Pré-Púlpito (${checkedIds.size}/11)</p>
+        <h2>Os 11 Elementos Essenciais</h2>
+        <div class="grid">
+          ${m.elevenElements.map(el => `<label class="check-item ${checkedIds.has(el.id)?'done':''}"><input type="checkbox" data-chk="${el.id}" ${checkedIds.has(el.id)?'checked':''} style="width:auto;"><div><strong>${el.id}. ${esc(el.title)}</strong><div style="font-size:0.82rem;color:var(--sec);">${esc(el.desc)}</div></div></label>`).join('')}
+        </div>
+      </section>
+      <section class="card">
+        <p class="eyebrow">Modelos Completos</p>
+        <h2>Exemplos Comentados (Jonas 1 &amp; Rute 1)</h2>
+        ${m.sampleSermons.map((sm, i) => `<div class="step" style="margin-bottom:0.85rem;"><p class="eyebrow">${esc(sm.badge)} · ${esc(sm.passage)}</p><h3>${esc(sm.title)}</h3><blockquote class="quote">"${esc(sm.proposition)}"</blockquote><button class="btn primary" data-load-sm="${i}">Carregar na Oficina &amp; Púlpito →</button></div>`).join('')}
+      </section>`;
+  } else if (currentTab === 'sermon') {
+    root.innerHTML = `
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.85rem;">
+          <div><p class="eyebrow">Oficina Homilética</p><h2 style="margin:0;">Esboço Expositivo &amp; Modo Púlpito</h2></div>
+          <button class="btn primary" id="openPulpit">Abrir Modo Púlpito (Cronômetro) →</button>
+        </div>
+        <div class="grid" style="margin-bottom:0.75rem;">
+          <div><label class="eyebrow">Título</label><input id="smTitle" value="${esc(activeSermon.title)}"></div>
+          <div><label class="eyebrow">Passagem</label><input id="smPass" value="${esc(activeSermon.passage)}"></div>
+        </div>
+        <div style="margin-bottom:0.75rem;"><label class="eyebrow">Ideia Central</label><textarea id="smProp" rows="2">${esc(activeSermon.proposition)}</textarea></div>
+        ${activeSermon.sections.map((s, i) => `<div class="step" style="margin-bottom:0.65rem;"><input data-sh="${i}" value="${esc(s.heading)}" style="font-weight:700;margin-bottom:0.4rem;"><textarea data-sc="${i}" rows="3">${esc(s.content)}</textarea></div>`).join('')}
+      </section>`;
+  } else if (currentTab === 'atlas') {
+    const era = ATLAS_ERAS[currentEra];
+    const loc = era.locations.find(l => l.id === selectedLoc) || era.locations[0];
+    const dist = haversineKm(loc.lat, loc.lng, 31.7781, 35.2353);
+    root.innerHTML = `
+      <section class="card">
+        <p class="eyebrow">Cartografia Bíblica</p>
+        <h2>${esc(era.title)} (${esc(era.period)})</h2>
+        <div class="tabs" style="margin-bottom:0.85rem;">
+          ${Object.entries(ATLAS_ERAS).map(([k,v]) => `<button class="btn ${k===currentEra?'active':''}" data-era="${k}">${esc(v.title)}</button>`).join('')}
+        </div>
+        <div class="tabs" style="margin-bottom:1rem;">
+          ${era.locations.map(l => `<button class="btn ${l.id===loc.id?'active':''}" data-loc="${l.id}">${esc(l.name)}</button>`).join('')}
+        </div>
+        <div class="step">
+          <p class="eyebrow">${esc(loc.region)} · ${dist === 0 ? 'Ponto de referência' : dist + ' km de Jerusalém'}</p>
+          <h3>${esc(loc.name)} (${esc(loc.refs)})</h3>
+          <p><strong>Localização atual:</strong> ${esc(loc.modernLocation)}<br><strong>Relevo:</strong> ${esc(loc.relief)}</p>
+          <p style="font-family:var(--font-serif);font-size:1.05rem;">${esc(loc.summary)}</p>
+        </div>
+      </section>`;
+  } else {
+    root.innerHTML = `
+      <section class="card">
+        <p class="eyebrow">Integridade Bibliográfica</p>
+        <h2>Citações (${citFormat})</h2>
+        <div class="tabs" style="margin-bottom:1rem;">
+          <button class="btn ${citFormat==='ABNT'?'active':''}" data-cf="ABNT">ABNT</button>
+          <button class="btn ${citFormat==='SBL'?'active':''}" data-cf="SBL">SBL</button>
+        </div>
+        ${citations.map(c => `<div class="step" style="margin-bottom:0.6rem;">${esc(citFormat==='ABNT' ? `${c.author.toUpperCase()}. ${c.title}. ${c.city}: ${c.publisher}, ${c.year}.` : `${c.author}, ${c.title} (${c.city}, ${c.publisher}, ${c.year}).`)}</div>`).join('')}
+      </section>`;
+  }
+}
+
+function openPulpit() {
+  activeSermon.title = document.getElementById('smTitle')?.value || activeSermon.title;
+  activeSermon.passage = document.getElementById('smPass')?.value || activeSermon.passage;
+  activeSermon.proposition = document.getElementById('smProp')?.value || activeSermon.proposition;
+  activeSermon.sections.forEach((s, i) => {
+    s.heading = document.querySelector(`[data-sh="${i}"]`)?.value || s.heading;
+    s.content = document.querySelector(`[data-sc="${i}"]`)?.value ?? s.content;
+  });
+  const ov = document.getElementById('pulpit');
+  ov.hidden = false;
+  const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  ov.innerHTML = `
+    <div style="max-width:780px;margin:0 auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:1.2rem;border-bottom:1px solid var(--border);padding-bottom:0.75rem;">
+        <strong>Modo Púlpito · ${esc(activeSermon.passage)}</strong>
+        <div style="display:flex;gap:0.45rem;align-items:center;">
+          <strong id="clk">${fmt(timerSec)}</strong>
+          <button class="btn primary" id="togClk">${timerInt ? 'Pausar' : 'Iniciar'}</button>
+          <button class="btn" id="clsPulp">Sair</button>
+        </div>
+      </div>
+      <h1 style="font-size:2rem;">${esc(activeSermon.title)}</h1>
+      <blockquote class="quote">"${esc(activeSermon.proposition)}"</blockquote>
+      ${activeSermon.sections.map(s => `<section style="margin-bottom:1.5rem;font-size:1.2rem;font-family:var(--font-serif);"><h2 style="color:var(--accent);">${esc(s.heading)}</h2><div style="white-space:pre-line;">${esc(s.content)}</div></section>`).join('')}
+    </div>`;
+  document.getElementById('clsPulp').onclick = () => { clearInterval(timerInt); timerInt = null; ov.hidden = true; };
+  document.getElementById('togClk').onclick = () => {
+    if (timerInt) { clearInterval(timerInt); timerInt = null; }
+    else { timerInt = setInterval(() => { timerSec++; const c = document.getElementById('clk'); if (c) c.textContent = fmt(timerSec); }, 1000); }
+    openPulpit();
+  };
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-tab]'); if (t) { currentTab = t.dataset.tab; render(); return; }
+  const th = e.target.closest('[data-theme]'); if (th) { document.documentElement.setAttribute('data-theme', th.dataset.theme); document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('active', b===th)); return; }
+  const era = e.target.closest('[data-era]'); if (era) { currentEra = era.dataset.era; selectedLoc = ATLAS_ERAS[currentEra].locations[0].id; render(); return; }
+  const loc = e.target.closest('[data-loc]'); if (loc) { selectedLoc = loc.dataset.loc; render(); return; }
+  const cf = e.target.closest('[data-cf]'); if (cf) { citFormat = cf.dataset.cf; render(); return; }
+  const lsm = e.target.closest('[data-load-sm]'); if (lsm) { activeSermon = JSON.parse(JSON.stringify(EXPOSITORY_MANUAL.sampleSermons[Number(lsm.dataset.loadSm)])); currentTab = 'sermon'; render(); return; }
+  if (e.target.id === 'openPulpit') openPulpit();
+});
+document.addEventListener('change', (e) => {
+  const chk = e.target.closest('[data-chk]');
+  if (!chk) return;
+  const id = Number(chk.dataset.chk);
+  if (chk.checked) checkedIds.add(id); else checkedIds.delete(id);
+  try { localStorage.setItem('sola_embed_checks', JSON.stringify([...checkedIds])); } catch {}
+  render();
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "SharedLink",
+  "type": "object",
+  "properties": {
+    "token": { "type": "string", "description": "Código único do link compartilhado" },
+    "resource_type": { "type": "string", "enum": ["study", "sermon", "series"] },
+    "title": { "type": "string" },
+    "snapshot_json": { "type": "string", "description": "Snapshot público somente leitura em JSON" },
+    "views": { "type": "integer", "default": 0 }
+  },
+  "required": ["token", "resource_type", "title", "snapshot_json"]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "SermonSeries",
+  "type": "object",
+  "properties": {
+    "title": { "type": "string", "description": "Nome da série expositiva" },
+    "book_name": { "type": "string", "description": "Livro bíblico da série" },
+    "start_date": { "type": "string", "format": "date", "description": "Domingo inicial" },
+    "weeks_count": { "type": "integer", "description": "Quantidade de domingos (2 a 24)" },
+    "weeks": {
+      "type": "array",
+      "description": "Cronograma semanal ({week_number, preach_date, passage, title, devotional_text, status})",
+      "items": { "type": "object" }
+    }
+  },
+  "required": ["title", "book_name", "weeks_count"]
+}

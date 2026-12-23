@@ -1,0 +1,23 @@
+{
+  "name": "Sermon",
+  "type": "object",
+  "properties": {
+    "title": { "type": "string", "description": "Título do sermão" },
+    "passage": { "type": "string", "description": "Texto bíblico da perícope" },
+    "theme": { "type": "string", "description": "Tema central" },
+    "style": {
+      "type": "string",
+      "enum": ["Expositivo", "Temático", "Textual", "Narrativo", "Apologético"],
+      "default": "Expositivo"
+    },
+    "audience": { "type": "string", "description": "Público-alvo ou ocasião" },
+    "proposition": { "type": "string", "description": "Ideia Central em 1 frase" },
+    "exegetical_basis": { "type": "string", "description": "Base histórico-gramatical" },
+    "sections": {
+      "type": "array",
+      "description": "Divisões do sermão ({id, heading, guidance, content})",
+      "items": { "type": "object" }
+    }
+  },
+  "required": ["title", "style"]
+}

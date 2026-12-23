@@ -1,0 +1,7 @@
+{
+  "name": "Sola Scriptura",
+  "description": "Plataforma de Estudos Bíblicos, Exegese, Séries Expositivas e Homilética",
+  "visibility": "public",
+  "entitiesDir": "./entities",
+  "functionsDir": "./functions"
+}
